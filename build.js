@@ -272,6 +272,15 @@ function businessSchema(data, base) {
   return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
 }
 
+// Tells Google the site's name (shown above the result and with sitelinks). Home page only, as Google asks.
+function websiteSchema(data, base) {
+  const name = data.site.title;
+  const short = String(name).replace(/\s+Newquay$/i, '');
+  const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name, url: base + '/' };
+  if (short && short !== name) schema.alternateName = short;
+  return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
+}
+
 async function build() {
   const data = relativeAssets({
     site: readJSON('site'),
@@ -319,7 +328,7 @@ async function build() {
       page_title: page === 'index' ? data.site.title : `${data[page].title} · ${data.site.title}`,
       og_image: base + '/' + String(data.home.hero.image || '').replace(/^\//, ''),
     });
-    const schema = base && (page === 'index' || page === 'visit') ? businessSchema(data, base) : '';
+    const schema = (base && page === 'index' ? websiteSchema(data, base) : '') + (base && (page === 'index' || page === 'visit') ? businessSchema(data, base) : '');
     fs.writeFileSync(path.join(OUT, file), render(tpl, [ctx], file).replace('<!--business-schema-->', schema));
   }
   for (const [slug, name] of Object.entries(LANDINGS)) {
