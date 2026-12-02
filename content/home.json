@@ -4,7 +4,10 @@
   "banner": {
     "show": true,
     "label": "ATHX World Champion",
-    "text": "Congratulations Anita Rich, first place at the ATHX World Finals in Lisbon.",
+    "title": "Congratulations, Anita Rich",
+    "text": "First place at the ATHX World Finals in Lisbon. Number one in the world, and proud to call her one of ours.",
+    "image": "/images/anita-rich-athx.jpg",
+    "image_alt": "Anita Rich at Hybrid Hub with her ATHX first place flag and trophy",
     "link_label": "See the post",
     "link_url": "https://www.instagram.com/p/DgVCk0-lxSf/"
   },
