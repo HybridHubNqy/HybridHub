@@ -1,16 +1,6 @@
 {
   "kicker": "Open 24 hours · Prow Park, Newquay",
   "seo_description": "Premium 24-hour open gym with coached hybrid, HYROX and ATHX classes, a Hyperice recovery zone and START groups for beginners. Prow Park, Newquay, Cornwall.",
-  "banner": {
-    "show": true,
-    "label": "ATHX World Champion",
-    "title": "Congratulations, Anita Rich",
-    "text": "First place at the ATHX World Finals in Lisbon. Number one in the world, and proud to call her one of ours.",
-    "image": "/images/anita-rich-athx.jpg",
-    "image_alt": "Anita Rich at Hybrid Hub with her ATHX first place flag and trophy",
-    "link_label": "See the post",
-    "link_url": "https://www.instagram.com/p/DgVCk0-lxSf/"
-  },
   "hero": {
     "image": "/images/hero-team.jpg",
     "image_alt": "Hybrid Hub members and coaches together in the gym",
@@ -53,18 +43,14 @@
   ],
   "affiliations": "Proudly affiliated with",
   "announcement": {
-    "show": false,
-    "date": "Saturday 28 November, 7pm · The Nici Hotel",
-    "title": "1st Birthday & Christmas Ball",
-    "text": "Celebrate one year of Hybrid Hub with us. Book your spot, then send us your food order for the night.",
+    "show": true,
+    "date": "ATHX World Finals · Lisbon 2026",
+    "title": "Congratulations, Anita Rich",
+    "text": "ATHX World Champion. First place at the World Finals in Lisbon. Number one in the world, and proud to call her one of ours.",
     "buttons": [
       {
-        "label": "Book your spot",
-        "url": "https://www.wodboard.com/locations/855/workshops/16872/7540b96a"
-      },
-      {
-        "label": "Submit your food order",
-        "url": "https://docs.google.com/forms/d/e/1FAIpQLSc-SugOZNziZw27vpu0dqmNdfEs6nJktBC3cp1U-QInH0q82A/viewform"
+        "label": "See the post",
+        "url": "https://www.instagram.com/p/DgVCk0-lxSf/"
       }
     ]
   },

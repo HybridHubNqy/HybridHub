@@ -17,19 +17,6 @@ content:
     fields:
       - { name: kicker, label: Small line above the headline, type: string }
       - { name: seo_description, label: Description for Google (this page), type: text, description: "One or two sentences shown under the page in Google results. Leave empty to use the one in Site settings." }
-      - name: banner
-        label: Shout-out banner (big photo banner mid-page)
-        description: "A big photo banner for news or member wins, between the photo cards and Instagram. Untick Show to take it down."
-        type: object
-        fields:
-          - { name: show, label: Show on the home page, type: boolean }
-          - { name: label, label: Small heading (e.g. ATHX World Champion), type: string }
-          - { name: title, label: Heading (e.g. Congratulations, Anita Rich), type: string }
-          - { name: text, label: Text, type: text }
-          - { name: image, label: Photo (optional), type: image }
-          - { name: image_alt, label: Photo description, type: string }
-          - { name: link_label, label: Button text, type: string }
-          - { name: link_url, label: Button link (leave empty for no button), type: string }
       - name: hero
         label: Top of the page
         type: object

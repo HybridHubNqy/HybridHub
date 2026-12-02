@@ -40,21 +40,6 @@
   </div>
 </section>
 
-{{#home.banner.show}}{{#home.banner}}<section class="feature-wrap" id="news" aria-labelledby="news-t">
-  <div class="wrap">
-    <div class="feature{{^image}} no-photo{{/image}}">
-      {{#image}}<img loading="lazy" src="{{image}}" alt="{{image_alt}}">{{/image}}
-      <div>
-        <p class="kicker">{{label}}</p>
-        <h2 id="news-t">{{title}}</h2>
-        <p>{{text}}</p>
-        {{#link_url}}<a class="btn" href="{{link_url}}" target="_blank" rel="noopener">{{link_label}}</a>{{/link_url}}
-      </div>
-    </div>
-  </div>
-</section>
-{{/home.banner}}{{/home.banner.show}}
-
 {{#home.instagram_posts.0}}<section class="insta" aria-labelledby="ig">
   <div class="wrap">
     <div class="insta-head">

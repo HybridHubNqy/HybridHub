@@ -22,18 +22,6 @@ p{margin:0 0 1em}
 .notice{background:var(--ink);color:#bdbab3;font:500 12px/1.4 var(--body);text-align:center;padding:7px 16px;border-bottom:1px solid #222}
 .notice a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:6px;white-space:nowrap}
 
-/* Home shout-out banner (news, member wins): big photo card mid-page */
-.feature-wrap{padding:0 0 clamp(56px,8vw,96px)}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;background:var(--ink);color:#fff;border-radius:14px;overflow:hidden}
-.feature img{width:100%;height:100%;min-height:clamp(420px,46vw,620px);object-fit:cover;object-position:50% 40%}
-.feature>div{padding:clamp(28px,5vw,64px)}
-.feature .kicker{color:#a8a59e}
-.feature h2{font-size:clamp(26px,2.8vw,40px);margin-bottom:20px}
-.feature p{color:#d6d3cc;font-size:clamp(17px,1.5vw,19px);max-width:40ch;margin:0 0 32px}
-.feature .btn{background:#fff;color:var(--ink);border-color:#fff}
-.feature.no-photo{grid-template-columns:1fr}
-@media (max-width:760px){.feature{grid-template-columns:1fr}.feature img{min-height:0;aspect-ratio:1/1}}
-
 /* Header */
 .header{position:sticky;top:0;z-index:50;background:rgba(245,244,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
