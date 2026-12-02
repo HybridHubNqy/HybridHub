@@ -1,6 +1,13 @@
 {
   "kicker": "Open 24 hours · Prow Park, Newquay",
   "seo_description": "Premium 24-hour open gym with coached hybrid, HYROX and ATHX classes, a Hyperice recovery zone and START groups for beginners. Prow Park, Newquay, Cornwall.",
+  "banner": {
+    "show": true,
+    "label": "ATHX World Champion",
+    "text": "Congratulations Anita Rich, first place at the ATHX World Finals in Lisbon.",
+    "link_label": "See the post",
+    "link_url": "https://www.instagram.com/p/DgVCk0-lxSf/"
+  },
   "hero": {
     "image": "/images/hero-team.jpg",
     "image_alt": "Hybrid Hub members and coaches together in the gym",

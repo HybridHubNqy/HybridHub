@@ -17,6 +17,16 @@ content:
     fields:
       - { name: kicker, label: Small line above the headline, type: string }
       - { name: seo_description, label: Description for Google (this page), type: text, description: "One or two sentences shown under the page in Google results. Leave empty to use the one in Site settings." }
+      - name: banner
+        label: Banner (thin strip at the very top)
+        description: "For a shout-out or news. Untick Show to take it down."
+        type: object
+        fields:
+          - { name: show, label: Show on the home page, type: boolean }
+          - { name: label, label: Bold words (e.g. ATHX World Champion), type: string }
+          - { name: text, label: Message, type: string }
+          - { name: link_label, label: Link text, type: string }
+          - { name: link_url, label: Link (leave empty for no link), type: string }
       - name: hero
         label: Top of the page
         type: object

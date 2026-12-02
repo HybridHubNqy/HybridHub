@@ -22,6 +22,13 @@ p{margin:0 0 1em}
 .notice{background:var(--ink);color:#bdbab3;font:500 12px/1.4 var(--body);text-align:center;padding:7px 16px;border-bottom:1px solid #222}
 .notice a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:6px;white-space:nowrap}
 
+/* Home banner (shout-outs, news) */
+.banner{background:var(--ink);color:#d6d3cc;font:400 14px/1.45 var(--body);border-bottom:1px solid #222}
+.banner p{margin:0;padding:11px 0;text-align:center}
+.banner b{font:800 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-right:12px}
+.banner a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:10px;white-space:nowrap}
+@media (max-width:760px){.banner p{padding:10px 0;font-size:13px}.banner b{display:block;margin:0 0 5px}}
+
 /* Header */
 .header{position:sticky;top:0;z-index:50;background:rgba(245,244,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}

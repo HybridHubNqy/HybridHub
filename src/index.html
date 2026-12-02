@@ -6,7 +6,8 @@
 <title>{{site.title}}</title>
 </head>
 <body>
-{{> header}}
+{{#home.banner.show}}{{#home.banner}}<aside class="banner" aria-label="News"><div class="wrap"><p><b>{{label}}</b><span>{{text}}</span>{{#link_url}}<a href="{{link_url}}" target="_blank" rel="noopener">{{link_label}}</a>{{/link_url}}</p></div></aside>
+{{/home.banner}}{{/home.banner.show}}{{> header}}
 <main>
 
 <section class="hero" style="padding:0" aria-labelledby="t">
