@@ -324,6 +324,8 @@ async function build() {
     const base = String(data.site.site_url || '').replace(/\/+$/, '');
     const ctx = Object.assign({}, data, {
       page, ['is_' + page]: true,
+      // A page that isn't live yet (e.g. Online coaching) is built but kept out of Google until it is.
+      page_hidden: page === 'coaching' && !data.coaching.live,
       page_url: base + (page === 'index' ? '/' : '/' + file),
       // Each page can have its own Google description; otherwise the one in Site settings is used.
       page_description: (data[page === 'index' ? 'home' : page] || {}).seo_description || data.site.description,
@@ -371,7 +373,7 @@ async function build() {
   const listed = data.site.launched && siteBase;
   fs.writeFileSync(path.join(OUT, 'robots.txt'), data.site.launched ? 'User-agent: *\nAllow: /\n' + (listed ? `Sitemap: ${siteBase}/sitemap.xml\n` : '') : 'User-agent: *\nDisallow: /\n');
   if (listed) {
-    const urls = PAGES.concat(Object.keys(LANDINGS)).map((p) => `  <url><loc>${siteBase}${p === 'index' ? '/' : '/' + p + '.html'}</loc></url>`).join('\n');
+    const urls = PAGES.filter((p) => p !== 'coaching' || data.coaching.live).concat(Object.keys(LANDINGS)).map((p) => `  <url><loc>${siteBase}${p === 'index' ? '/' : '/' + p + '.html'}</loc></url>`).join('\n');
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

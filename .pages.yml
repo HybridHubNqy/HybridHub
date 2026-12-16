@@ -251,6 +251,7 @@ content:
     path: content/coaching.json
     format: json
     fields:
+      - { name: live, label: Page is live (linked in the footer and shown to Google), type: boolean, description: "Leave unticked to keep the page hidden. It can still be opened at /coaching.html to check it." }
       - { name: title, label: Page title, type: string }
       - { name: seo_description, label: Description for Google (this page), type: text, description: "One or two sentences shown under the page in Google results. Leave empty to use the one in Site settings." }
       - { name: intro, label: Intro, type: text }
