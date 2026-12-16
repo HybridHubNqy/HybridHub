@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+{{> head}}
+<title>{{news.title}} · {{site.title}}</title>
+</head>
+<body>
+{{> header}}
+<main>
+{{#news}}
+<section aria-labelledby="t">
+  <div class="wrap row">
+    <div>
+      {{#kicker}}<p class="kicker">{{kicker}}</p>{{/kicker}}
+      <h1 id="t">{{headline}}</h1>
+      {{#intro}}<p class="lead">{{intro}}</p>{{/intro}}
+      {{#button_link}}<div class="actions lp-actions"><a class="btn" href="{{button_link}}">{{button_label}}</a></div>{{/button_link}}
+    </div>
+    {{#image}}<div class="photo"><img src="{{image}}" alt="{{image_alt}}"></div>{{/image}}
+  </div>
+</section>
+
+{{#sections.0}}<section style="padding-top:0">
+  <div class="wrap">
+    {{#sections}}<div class="row{{^odd}} flip{{/odd}}">
+      {{#image}}<div class="photo"><img loading="lazy" src="{{image}}" alt="{{image_alt}}"></div>{{/image}}
+      <div><h2>{{title}}</h2>{{#paragraphs}}<p>{{.}}</p>{{/paragraphs}}{{#link_url}}<a class="link" href="{{link_url}}">{{link_label}}</a>{{/link_url}}</div>
+    </div>
+    {{/sections}}
+  </div>
+</section>{{/sections.0}}
+
+{{#show_form}}<section style="padding-top:0" id="form">
+  <div class="wrap" style="max-width:760px">
+    {{> formcard}}
+  </div>
+</section>{{/show_form}}
+{{/news}}
+</main>
+{{> footer}}
+</body>
+</html>

@@ -309,6 +309,64 @@ content:
       - { name: success_message, label: Message after sending, type: text }
       - { name: email_subject, label: Subject of the email you receive, type: string }
 
+  - name: news
+    label: Spare page (news.html)
+    type: file
+    path: content/news.json
+    format: json
+    fields:
+      - { name: live, label: Page is live (shown to Google), type: boolean, description: "Leave unticked while you prepare it. It can still be opened at /news.html to check it. To link it, use news.html as a link, e.g. in the home page Announcement." }
+      - { name: title, label: Page title (browser tab and Google), type: string }
+      - { name: seo_description, label: Description for Google (this page), type: text }
+      - { name: kicker, label: Small line above the headline, type: string }
+      - { name: headline, label: Headline, type: string }
+      - { name: intro, label: Intro, type: text }
+      - { name: image, label: Photo, type: image }
+      - { name: image_alt, label: Photo description, type: string }
+      - { name: button_label, label: "Button text (leave empty to hide)", type: string }
+      - { name: button_link, label: Button link, type: string }
+      - name: sections
+        label: Sections (photo and text)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: image_alt, label: Photo description, type: string }
+          - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - { name: link_label, label: Link text, type: string }
+          - { name: link_url, label: Link, type: string }
+      - { name: show_form, label: Show a form on this page, type: boolean }
+      - { name: form_heading, label: Form heading, type: string }
+      - { name: form_intro, label: Text above the form, type: text }
+      - name: fields
+        label: Form questions
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{label}" } }
+        fields:
+          - { name: label, label: Question, type: string }
+          - name: type
+            label: Answer type
+            type: select
+            options:
+              values:
+                - { value: text, label: Short text }
+                - { value: email, label: Email address }
+                - { value: tel, label: Phone number }
+                - { value: date, label: Date }
+                - { value: textarea, label: Long text }
+                - { value: radio, label: Pick one }
+                - { value: checkboxes, label: Pick any }
+                - { value: select, label: Pick one from a dropdown }
+                - { value: note, label: "Information text (no answer, shows the question text as a note)" }
+          - { name: required, label: Must be answered, type: boolean }
+          - { name: options, label: "Choices (for Pick one / Pick any / dropdown)", type: string, list: true }
+          - { name: show_when, label: "Show only when one of these is picked (leave empty to always show)", type: string, list: true }
+      - { name: button_label, label: Send button text, type: string }
+      - { name: success_title, label: Heading after sending, type: string }
+      - { name: success_message, label: Message after sending, type: text }
+      - { name: email_subject, label: Subject of the email you receive, type: string }
+
   - name: recovery
     label: Recovery page
     type: file

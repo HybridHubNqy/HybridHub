@@ -44,13 +44,13 @@
   "affiliations": "Proudly affiliated with",
   "announcement": {
     "show": true,
-    "date": "ATHX World Finals · Lisbon 2026",
-    "title": "Congratulations, Anita Rich",
-    "text": "ATHX World Champion. First place at the World Finals in Lisbon. Number one in the world, and proud to call her one of ours.",
+    "date": "New · Online coaching",
+    "title": "Check out our new online coaching packages",
+    "text": "TRAIN, PERFORM or COMPETE. Competition-specific sessions for HYROX, ATHX and hybrid racing, wherever you train.",
     "buttons": [
       {
-        "label": "See the post",
-        "url": "https://www.instagram.com/p/DgVCk0-lxSf/"
+        "label": "See the packages",
+        "url": "coaching.html"
       }
     ]
   },

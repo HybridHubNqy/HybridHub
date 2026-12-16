@@ -15,7 +15,7 @@ const path = require('path');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, '_site');
-const PAGES = ['index', 'train', 'memberships', 'visit', 'apply', 'dropin', 'coaching', 'recovery', 'privacy'];
+const PAGES = ['index', 'train', 'memberships', 'visit', 'apply', 'dropin', 'coaching', 'news', 'recovery', 'privacy'];
 // Landing pages for searches (e.g. "HYROX training Newquay"). Each is src/landing.html filled from its own content file.
 // Address on the site → content file.
 const LANDINGS = { 'hyrox-newquay': 'hyrox', 'drop-in-newquay': 'visitors' };
@@ -291,6 +291,7 @@ async function build() {
     apply: readJSON('apply'),
     dropin: readJSON('dropin'),
     coaching: readJSON('coaching'),
+    news: readJSON('news'),
     recovery: readJSON('recovery'),
     privacy: readJSON('privacy'),
   });
@@ -307,6 +308,9 @@ async function build() {
   data.apply.fields = prepareFields(data.apply.fields, 'apply.json');
   data.dropin.fields = prepareFields(data.dropin.fields, 'dropin.json');
   data.coaching.fields = prepareFields(data.coaching.fields, 'coaching.json');
+  data.news.fields = prepareFields(data.news.fields, 'news.json');
+  // Empty sections on the spare page are left out, so a blank page shows nothing half-filled.
+  data.news.sections = (data.news.sections || []).filter((x) => x && (String(x.title || '').trim() || (x.paragraphs || []).some((t) => String(t || '').trim())));
 
   // Athletes and coaches only appear once they have a name, so an empty card never shows.
   for (const name of Object.values(LANDINGS)) {
@@ -325,7 +329,7 @@ async function build() {
     const ctx = Object.assign({}, data, {
       page, ['is_' + page]: true,
       // A page that isn't live yet (e.g. Online coaching) is built but kept out of Google until it is.
-      page_hidden: page === 'coaching' && !data.coaching.live,
+      page_hidden: (page === 'coaching' || page === 'news') && !data[page].live,
       page_url: base + (page === 'index' ? '/' : '/' + file),
       // Each page can have its own Google description; otherwise the one in Site settings is used.
       page_description: (data[page === 'index' ? 'home' : page] || {}).seo_description || data.site.description,
@@ -373,7 +377,7 @@ async function build() {
   const listed = data.site.launched && siteBase;
   fs.writeFileSync(path.join(OUT, 'robots.txt'), data.site.launched ? 'User-agent: *\nAllow: /\n' + (listed ? `Sitemap: ${siteBase}/sitemap.xml\n` : '') : 'User-agent: *\nDisallow: /\n');
   if (listed) {
-    const urls = PAGES.filter((p) => p !== 'coaching' || data.coaching.live).concat(Object.keys(LANDINGS)).map((p) => `  <url><loc>${siteBase}${p === 'index' ? '/' : '/' + p + '.html'}</loc></url>`).join('\n');
+    const urls = PAGES.filter((p) => !['coaching', 'news'].includes(p) || data[p].live).concat(Object.keys(LANDINGS)).map((p) => `  <url><loc>${siteBase}${p === 'index' ? '/' : '/' + p + '.html'}</loc></url>`).join('\n');
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

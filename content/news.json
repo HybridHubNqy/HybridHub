@@ -1,0 +1,57 @@
+{
+  "live": false,
+  "title": "News",
+  "kicker": "",
+  "headline": "Something new at Hybrid Hub",
+  "intro": "",
+  "image": "/images/class-zone.jpg",
+  "image_alt": "The class zone at Hybrid Hub",
+  "button_label": "Send",
+  "button_link": "",
+  "sections": [
+    {
+      "title": "",
+      "image": "",
+      "image_alt": "",
+      "paragraphs": [],
+      "link_label": "",
+      "link_url": ""
+    }
+  ],
+  "show_form": false,
+  "form_heading": "Get in touch",
+  "form_intro": "",
+  "fields": [
+    {
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "show_when": []
+    },
+    {
+      "label": "Email address",
+      "type": "email",
+      "required": true,
+      "options": [],
+      "show_when": []
+    },
+    {
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "options": [],
+      "show_when": []
+    },
+    {
+      "label": "Message",
+      "type": "textarea",
+      "required": false,
+      "options": [],
+      "show_when": []
+    }
+  ],
+  "success_title": "Sent",
+  "success_message": "Thanks, we'll be in touch soon.",
+  "email_subject": "New message from the website (News page)"
+}
