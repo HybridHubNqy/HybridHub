@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+{{> head}}
+<title>{{coaching.title}} · {{site.title}}</title>
+</head>
+<body>
+{{> header}}
+<main>
+{{#coaching}}
+<section class="intro" aria-labelledby="t">
+  <div class="wrap">
+    <h1 id="t">{{title}}</h1>
+    <p>{{intro}}</p>
+  </div>
+</section>
+<section aria-labelledby="options-title">
+  <div class="wrap">
+    <h2 class="points-title" id="options-title">{{options_title}}</h2>
+    <div class="plans plans-3">
+      {{#options}}<article class="plan">
+        <h3>{{name}}</h3>
+        <p class="sub">{{text}}</p>
+        <a class="btn" href="coaching.html?plan={{name}}#apply">{{option_button_label}}</a>
+      </article>
+      {{/options}}
+    </div>
+  </div>
+</section>
+<section class="form-page" id="apply">
+  <div class="wrap" style="max-width:760px">
+    {{> formcard}}
+  </div>
+</section>
+{{/coaching}}
+</main>
+{{> footer}}
+</body>
+</html>

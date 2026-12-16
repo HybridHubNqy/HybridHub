@@ -15,7 +15,7 @@ const path = require('path');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, '_site');
-const PAGES = ['index', 'train', 'memberships', 'visit', 'apply', 'dropin', 'recovery', 'privacy'];
+const PAGES = ['index', 'train', 'memberships', 'visit', 'apply', 'dropin', 'coaching', 'recovery', 'privacy'];
 // Landing pages for searches (e.g. "HYROX training Newquay"). Each is src/landing.html filled from its own content file.
 // Address on the site → content file.
 const LANDINGS = { 'hyrox-newquay': 'hyrox', 'drop-in-newquay': 'visitors' };
@@ -290,6 +290,7 @@ async function build() {
     visit: readJSON('visit'),
     apply: readJSON('apply'),
     dropin: readJSON('dropin'),
+    coaching: readJSON('coaching'),
     recovery: readJSON('recovery'),
     privacy: readJSON('privacy'),
   });
@@ -305,6 +306,7 @@ async function build() {
   data.home.instagram_posts = await loadInstagram(data.site);
   data.apply.fields = prepareFields(data.apply.fields, 'apply.json');
   data.dropin.fields = prepareFields(data.dropin.fields, 'dropin.json');
+  data.coaching.fields = prepareFields(data.coaching.fields, 'coaching.json');
 
   // Athletes and coaches only appear once they have a name, so an empty card never shows.
   for (const name of Object.values(LANDINGS)) {

@@ -1,0 +1,35 @@
+{
+  "title": "Online coaching",
+  "seo_description": "Online competition coaching from Hybrid Hub Newquay for HYROX, ATHX and hybrid racing. Choose TRAIN, PERFORM or COMPETE and apply online.",
+  "intro": "Online coaching for HYROX, ATHX and hybrid competitions. This is separate from our in-person memberships. Pick an option and apply below, and we'll be in touch.",
+  "options_title": "Choose your option",
+  "options": [
+    {
+      "name": "TRAIN",
+      "text": "1 additional competition-specific session per week. HYROX, ATHX or general hybrid training."
+    },
+    {
+      "name": "PERFORM",
+      "text": "2 additional competition-specific sessions per week. Focused programming tailored towards your chosen competition."
+    },
+    {
+      "name": "COMPETE",
+      "text": "3 additional competition-specific sessions per week. Dedicated performance training, structured race preparation and event-specific programming."
+    }
+  ],
+  "option_button_label": "Apply",
+  "form_heading": "Apply for online coaching",
+  "form_intro": "It takes about two minutes. We'll contact you to talk it through.",
+  "fields": [
+    { "label": "Full name", "type": "text", "required": true, "options": [], "show_when": [] },
+    { "label": "Email address", "type": "email", "required": true, "options": [], "show_when": [] },
+    { "label": "Phone", "type": "tel", "required": false, "options": [], "show_when": [] },
+    { "label": "Online coaching option", "type": "radio", "required": true, "options": ["TRAIN (1 extra session a week)", "PERFORM (2 extra sessions a week)", "COMPETE (3 extra sessions a week)"], "show_when": [] },
+    { "label": "Which competition are you training for?", "type": "select", "required": false, "options": ["HYROX", "ATHX", "General hybrid training", "Something else"], "show_when": [] },
+    { "label": "Anything else we should know?", "type": "textarea", "required": false, "options": [], "show_when": [] }
+  ],
+  "button_label": "Send application",
+  "success_title": "Application sent",
+  "success_message": "Thanks, we'll be in touch within 24 hours.",
+  "email_subject": "New online coaching application from the website"
+}
