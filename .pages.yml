@@ -252,18 +252,33 @@ content:
     format: json
     fields:
       - { name: live, label: Page is live (linked in the footer and shown to Google), type: boolean, description: "Leave unticked to keep the page hidden. It can still be opened at /coaching.html to check it." }
-      - { name: title, label: Page title, type: string }
+      - { name: title, label: Page title (browser tab and Google), type: string }
+      - { name: kicker, label: Small line above the headline, type: string }
+      - { name: headline, label: Headline, type: string }
       - { name: seo_description, label: Description for Google (this page), type: text, description: "One or two sentences shown under the page in Google results. Leave empty to use the one in Site settings." }
       - { name: intro, label: Intro, type: text }
+      - { name: image, label: Photo, type: image }
+      - { name: image_alt, label: Photo description, type: string }
+      - { name: hero_button_label, label: Button text (top of page), type: string }
+      - { name: hero_link_label, label: Link text next to the button, type: string }
       - { name: options_title, label: Heading above the options, type: string }
+      - { name: options_intro, label: Line under that heading, type: string }
       - name: options
         label: Coaching options
         type: object
         list: { collapsible: { collapsed: true, summary: "{name}" } }
         fields:
           - { name: name, label: Option name, type: string }
+          - { name: tag, label: "Small label (e.g. Most popular, leave empty to hide)", type: string }
+          - { name: sessions, label: "Big number (e.g. 2x)", type: string }
+          - { name: sessions_label, label: "After the number (e.g. sessions a week)", type: string }
+          - { name: featured, label: Highlight this option (black card), type: boolean }
           - { name: text, label: Description, type: text }
-      - { name: option_button_label, label: Button text on each option, type: string }
+      - { name: option_button_label, label: "Button text on each option (the option name is added, e.g. Apply for TRAIN)", type: string }
+      - { name: form_aside_title, label: Heading next to the form, type: string }
+      - { name: form_aside_text, label: Text next to the form, type: text }
+      - { name: points_title, label: Heading above the numbered list, type: string }
+      - { name: points, label: Numbered list, type: string, list: true }
       - { name: form_heading, label: Form heading, type: string }
       - { name: form_intro, label: Text above the form, type: text }
       - name: fields
