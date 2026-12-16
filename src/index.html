@@ -9,6 +9,7 @@
 {{> header}}
 <main>
 
+<!--s:hero|Top banner-->
 <section class="hero" style="padding:0" aria-labelledby="t">
   {{#home.hero}}<img src="{{image}}" alt="{{image_alt}}" fetchpriority="high">
   <div class="wrap">
@@ -18,8 +19,10 @@
     <div class="actions"><a class="btn light" href="{{button_link}}">{{button_label}}</a><a class="link" href="{{link_url}}">{{link_label}}</a></div>
   </div>{{/home.hero}}
 </section>
+<!--s:affiliates|Affiliations strip-->
 {{#home.affiliates.0}}<div class="affil-strip"><div class="wrap"><span>{{home.affiliations}}</span>{{#home.affiliates}}<b>{{.}}</b>{{/home.affiliates}}</div></div>{{/home.affiliates.0}}
 
+<!--s:announcement|Announcement-->
 {{#home.announcement.show}}{{#home.announcement}}<section class="announce-wrap" aria-labelledby="a">
   <div class="wrap">
     <div class="announce">
@@ -33,6 +36,7 @@
   </div>
 </section>
 {{/home.announcement}}{{/home.announcement.show}}
+<!--s:cards|Four photo cards-->
 <section aria-label="Ways to train">
   <div class="wrap three four">
     {{#home.cards}}<a href="{{link}}"><div class="photo"><img loading="lazy" src="{{image}}" alt="{{image_alt}}"></div><h3>{{title}}</h3><p>{{text}}</p></a>
@@ -40,6 +44,7 @@
   </div>
 </section>
 
+<!--s:instagram|Instagram posts-->
 {{#home.instagram_posts.0}}<section class="insta" aria-labelledby="ig">
   <div class="wrap">
     <div class="insta-head">

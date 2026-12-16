@@ -8,6 +8,7 @@
 {{> header}}
 <main>
 {{#train}}
+<!--s:intro|Heading-->
 <section class="intro" aria-labelledby="t">
   <div class="wrap">
     <h1 id="t">{{title}}</h1>
@@ -15,6 +16,7 @@
   </div>
 </section>
 
+<!--s:timetable|Timetable-->
 <section id="timetable" aria-labelledby="tt">
   <div class="wrap">
     <div class="actions" style="justify-content:space-between"><h2 id="tt">{{timetable_title}}</h2>{{#timetable_url}}<a class="link" href="{{timetable_url}}" target="_blank" rel="noopener">{{timetable_link_label}}</a>{{/timetable_url}}</div>
@@ -39,6 +41,7 @@
   </div>
 </section>
 
+<!--s:class-types|Class types-->
 {{#class_types.0}}<section style="padding-top:0" aria-labelledby="ct">
   <div class="wrap">
     <h2 id="ct">{{class_types_title}}</h2>
@@ -48,6 +51,7 @@
   </div>
 </section>{{/class_types.0}}
 
+<!--s:sections|Photo and text rows-->
 <section style="padding-top:0">
   <div class="wrap">
     {{#sections}}<div class="row{{^odd}} flip{{/odd}}" id="{{anchor}}">

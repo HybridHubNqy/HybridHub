@@ -8,6 +8,7 @@
 {{> header}}
 <main>
 {{#news}}
+<!--s:intro|Top banner-->
 <section aria-labelledby="t">
   <div class="wrap row">
     <div>
@@ -20,6 +21,7 @@
   </div>
 </section>
 
+<!--s:sections|Photo and text rows-->
 {{#sections.0}}<section style="padding-top:0">
   <div class="wrap">
     {{#sections}}<div class="row{{^odd}} flip{{/odd}}">
@@ -30,6 +32,7 @@
   </div>
 </section>{{/sections.0}}
 
+<!--s:form|Form-->
 {{#show_form}}<section style="padding-top:0" id="form">
   <div class="wrap" style="max-width:760px">
     {{> formcard}}

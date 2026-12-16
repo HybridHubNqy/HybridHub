@@ -1,0 +1,9 @@
+<section class="hero block-banner" aria-label="{{title}}">
+  <img src="{{image}}" alt="{{image_alt}}"{{#is_first}} fetchpriority="high"{{/is_first}}>
+  <div class="wrap">
+    {{#kicker}}<p class="kicker">{{kicker}}</p>{{/kicker}}
+    {{#is_first}}<h1>{{title}}</h1>{{/is_first}}{{^is_first}}<h2 class="h1">{{title}}</h2>{{/is_first}}
+    <p>{{text}}</p>
+    {{#button_link}}<div class="actions"><a class="btn light" href="{{button_link}}">{{button_label}}</a></div>{{/button_link}}
+  </div>
+</section>

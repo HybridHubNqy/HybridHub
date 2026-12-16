@@ -8,6 +8,7 @@
 {{> header}}
 <main>
 {{#landing}}
+<!--s:intro|Top banner-->
 <section aria-labelledby="t">
   <div class="wrap row">
     <div>
@@ -21,6 +22,7 @@
   </div>
 </section>
 
+<!--s:points|Numbered points-->
 {{#blocks.0}}<section style="padding-top:0" aria-labelledby="b">
   <div class="wrap">
     <h2 id="b">{{blocks_title}}</h2>
@@ -33,6 +35,7 @@
   </div>
 </section>{{/blocks.0}}
 
+<!--s:sections|Photo and text rows-->
 {{#sections.0}}<section style="padding-top:0">
   <div class="wrap">
     {{#sections}}<div class="row{{^odd}} flip{{/odd}}">
@@ -43,6 +46,7 @@
   </div>
 </section>{{/sections.0}}
 
+<!--s:people|Athletes and coaches-->
 {{#people.0}}<section style="padding-top:0" aria-labelledby="p">
   <div class="wrap">
     <h2 id="p">{{people_title}}</h2>
@@ -57,6 +61,7 @@
   </div>
 </section>{{/people.0}}
 
+<!--s:form|Drop-in form-->
 {{#show_dropin_form}}<section style="padding-top:0" id="book" aria-labelledby="f">
   <div class="wrap form-grid">
     <aside class="form-aside">
@@ -69,6 +74,7 @@
   </div>
 </section>{{/show_dropin_form}}
 
+<!--s:visit|Address and map-->
 {{#show_visit}}<section style="padding-top:0" aria-labelledby="v">
   <div class="wrap row">
     <div>
@@ -84,13 +90,15 @@
   </div>
 </section>{{/show_visit}}
 
+<!--s:faqs|Questions and answers-->
 {{#faqs.0}}<section style="padding-top:0" aria-labelledby="q">
   <div class="wrap">
     <h2 id="q">{{faqs_title}}</h2>
-    <div class="faqs">{{#faqs}}<details class="faq"><summary>{{question}}</summary><p>{{answer}}</p></details>{{/faqs}}</div>
+    <div class="faqs">{{#faqs}}<details class="faq"{{#editing}} open{{/editing}}><summary>{{question}}</summary><p>{{answer}}</p></details>{{/faqs}}</div>
   </div>
 </section>{{/faqs.0}}
 
+<!--s:closing|Closing box-->
 {{#closing_title}}<section style="padding-top:0" aria-labelledby="c">
   <div class="wrap">
     <div class="announce">
