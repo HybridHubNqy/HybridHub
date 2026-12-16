@@ -321,3 +321,5 @@ h1,h2,h3{text-wrap:balance}
 .faq summary::after{content:"+";font:800 22px/1 var(--display);flex:none}
 .faq[open] summary::after{content:"–"}
 .faq p{color:var(--muted);margin:-6px 0 22px;max-width:64ch}
+.swipe-dots{display:none}
+@media (max-width:600px){.swipe-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}.swipe-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s}.swipe-dots span.on{background:currentColor}}
