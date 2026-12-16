@@ -102,7 +102,7 @@ a:hover .photo img{transform:scale(1.03)}
 .plan li::before{content:"";position:absolute;left:2px;top:16px;width:11px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
 .plan .btn{width:100%}
 @media (max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.plans,.plans.plans-3{grid-template-columns:1fr}}
+@media (max-width:600px){.plans{grid-template-columns:1fr}.plans.plans-3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gutter));padding:4px var(--gutter) 8px;scroll-padding:0 var(--gutter);-webkit-overflow-scrolling:touch;scrollbar-width:none}.plans.plans-3::-webkit-scrollbar{display:none}.plans.plans-3 .plan{flex:0 0 82%;scroll-snap-align:start}}
 
 /* Timetable */
 .tt{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:40px}
