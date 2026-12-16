@@ -245,6 +245,55 @@ content:
       - { name: success_message, label: Message after sending, type: text }
       - { name: email_subject, label: Subject of the email you receive, type: string }
 
+  - name: coaching
+    label: Online coaching page
+    type: file
+    path: content/coaching.json
+    format: json
+    fields:
+      - { name: live, label: Page is live (linked in the footer and shown to Google), type: boolean, description: "Leave unticked to keep the page hidden. It can still be opened at /coaching.html to check it." }
+      - { name: title, label: Page title, type: string }
+      - { name: seo_description, label: Description for Google (this page), type: text, description: "One or two sentences shown under the page in Google results. Leave empty to use the one in Site settings." }
+      - { name: intro, label: Intro, type: text }
+      - { name: options_title, label: Heading above the options, type: string }
+      - name: options
+        label: Coaching options
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Option name, type: string }
+          - { name: text, label: Description, type: text }
+      - { name: option_button_label, label: Button text on each option, type: string }
+      - { name: form_heading, label: Form heading, type: string }
+      - { name: form_intro, label: Text above the form, type: text }
+      - name: fields
+        label: Questions
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{label}" } }
+        fields:
+          - { name: label, label: Question, type: string }
+          - name: type
+            label: Answer type
+            type: select
+            options:
+              values:
+                - { value: text, label: Short text }
+                - { value: email, label: Email address }
+                - { value: tel, label: Phone number }
+                - { value: date, label: Date }
+                - { value: textarea, label: Long text }
+                - { value: radio, label: Pick one }
+                - { value: checkboxes, label: Pick any }
+                - { value: select, label: Pick one from a dropdown }
+                - { value: note, label: "Information text (no answer, shows the question text as a note)" }
+          - { name: required, label: Must be answered, type: boolean }
+          - { name: options, label: "Choices (for Pick one / Pick any / dropdown)", type: string, list: true }
+          - { name: show_when, label: "Show only when one of these is picked (leave empty to always show)", type: string, list: true, description: "A word from an earlier choice, e.g. START. The question stays hidden until a choice containing it is picked." }
+      - { name: button_label, label: Send button text, type: string }
+      - { name: success_title, label: Heading after sending, type: string }
+      - { name: success_message, label: Message after sending, type: text }
+      - { name: email_subject, label: Subject of the email you receive, type: string }
+
   - name: recovery
     label: Recovery page
     type: file

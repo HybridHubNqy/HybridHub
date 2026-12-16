@@ -85,6 +85,7 @@ a:hover .photo img{transform:scale(1.03)}
 
 /* Plan cards */
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+@media (min-width:1001px){.plans.plans-3{grid-template-columns:repeat(3,1fr)}}
 .plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 24px}
 .plan.featured{background:var(--ink);color:#fff;border-color:var(--ink)}
 .plan .tag{align-self:flex-start;font:600 12px/1 var(--body);border:1px solid currentColor;border-radius:999px;padding:6px 10px;margin-bottom:20px;color:var(--muted)}
@@ -101,7 +102,7 @@ a:hover .photo img{transform:scale(1.03)}
 .plan li::before{content:"";position:absolute;left:2px;top:16px;width:11px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
 .plan .btn{width:100%}
 @media (max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.plans{grid-template-columns:1fr}}
+@media (max-width:600px){.plans,.plans.plans-3{grid-template-columns:1fr}}
 
 /* Timetable */
 .tt{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:40px}
