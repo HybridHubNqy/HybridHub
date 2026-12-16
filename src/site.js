@@ -102,3 +102,11 @@ var hhSource=(function(){
   views.hidden=false;
   view(saved==='day'||saved==='week'?saved:(window.matchMedia('(max-width:600px)').matches?'day':def));
 })();
+
+// Swipeable option cards on phones: fill the dot of the card in view.
+[].forEach.call(document.querySelectorAll('.plans-3'),function(row){
+  var dots=row.parentNode.querySelectorAll('.swipe-dots span');if(!dots.length)return;
+  function update(){var cards=row.children,best=0,bestD=1e9;for(var i=0;i<cards.length;i++){var d=Math.abs(cards[i].offsetLeft-row.offsetLeft-row.scrollLeft);if(d<bestD){bestD=d;best=i}}
+    for(var j=0;j<dots.length;j++)dots[j].className=j===best?'on':''}
+  row.addEventListener('scroll',update,{passive:true});update();
+});

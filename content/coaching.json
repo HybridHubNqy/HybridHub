@@ -1,36 +1,108 @@
 {
   "live": false,
+  "kicker": "Online coaching · HYROX · ATHX",
   "title": "Online coaching",
+  "headline": "Train for race day, wherever you are",
   "seo_description": "Online competition coaching from Hybrid Hub Newquay for HYROX, ATHX and hybrid racing. Choose TRAIN, PERFORM or COMPETE and apply online.",
-  "intro": "Online coaching for HYROX, ATHX and hybrid competitions. This is separate from our in-person memberships. Pick an option and apply below, and we'll be in touch.",
-  "options_title": "Choose your option",
+  "intro": "Online coaching for HYROX, ATHX and hybrid competitions. Separate from our in-person memberships. Choose an option, apply, and we'll be in touch.",
+  "image": "/images/hero-team.jpg",
+  "image_alt": "Hybrid Hub athletes training together",
+  "hero_button_label": "Apply now",
+  "hero_link_label": "See the options",
+  "options_title": "Three ways to train",
+  "options_intro": "Pick how many competition-specific sessions you want each week.",
   "options": [
     {
       "name": "TRAIN",
-      "text": "1 additional competition-specific session per week. HYROX, ATHX or general hybrid training."
+      "text": "1 additional competition-specific session per week. HYROX, ATHX or general hybrid training.",
+      "tag": "",
+      "sessions": "1x",
+      "sessions_label": "session a week",
+      "featured": false
     },
     {
       "name": "PERFORM",
-      "text": "2 additional competition-specific sessions per week. Focused programming tailored towards your chosen competition."
+      "text": "2 additional competition-specific sessions per week. Focused programming tailored towards your chosen competition.",
+      "tag": "",
+      "sessions": "2x",
+      "sessions_label": "sessions a week",
+      "featured": true
     },
     {
       "name": "COMPETE",
-      "text": "3 additional competition-specific sessions per week. Dedicated performance training, structured race preparation and event-specific programming."
+      "text": "3 additional competition-specific sessions per week. Dedicated performance training, structured race preparation and event-specific programming.",
+      "tag": "",
+      "sessions": "3x",
+      "sessions_label": "sessions a week",
+      "featured": false
     }
   ],
-  "option_button_label": "Apply",
-  "form_heading": "Apply for online coaching",
+  "option_button_label": "Apply for",
+  "form_heading": "Your details",
   "form_intro": "It takes about two minutes. We'll contact you to talk it through.",
   "fields": [
-    { "label": "Full name", "type": "text", "required": true, "options": [], "show_when": [] },
-    { "label": "Email address", "type": "email", "required": true, "options": [], "show_when": [] },
-    { "label": "Phone", "type": "tel", "required": false, "options": [], "show_when": [] },
-    { "label": "Online coaching option", "type": "radio", "required": true, "options": ["TRAIN (1 session a week)", "PERFORM (2 sessions a week)", "COMPETE (3 sessions a week)"], "show_when": [] },
-    { "label": "Which competition are you training for?", "type": "select", "required": false, "options": ["HYROX", "ATHX", "General hybrid training", "Something else"], "show_when": [] },
-    { "label": "Anything else we should know?", "type": "textarea", "required": false, "options": [], "show_when": [] }
+    {
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "show_when": []
+    },
+    {
+      "label": "Email address",
+      "type": "email",
+      "required": true,
+      "options": [],
+      "show_when": []
+    },
+    {
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "options": [],
+      "show_when": []
+    },
+    {
+      "label": "Online coaching option",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "TRAIN (1 session a week)",
+        "PERFORM (2 sessions a week)",
+        "COMPETE (3 sessions a week)"
+      ],
+      "show_when": []
+    },
+    {
+      "label": "Which competition are you training for?",
+      "type": "select",
+      "required": false,
+      "options": [
+        "HYROX",
+        "ATHX",
+        "General hybrid training",
+        "Something else"
+      ],
+      "show_when": []
+    },
+    {
+      "label": "Anything else we should know?",
+      "type": "textarea",
+      "required": false,
+      "options": [],
+      "show_when": []
+    }
   ],
   "button_label": "Send application",
   "success_title": "Application sent",
   "success_message": "Thanks, we'll be in touch within 24 hours.",
-  "email_subject": "New online coaching application from the website"
+  "email_subject": "New online coaching application from the website",
+  "form_aside_title": "Apply for online coaching",
+  "form_aside_text": "Tell us what you're training for and we'll get back to you.",
+  "points_title": "What happens next",
+  "points": [
+    "Send your application",
+    "We'll contact you to talk through your goals",
+    "You start your programme"
+  ]
 }

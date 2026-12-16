@@ -8,27 +8,44 @@
 {{> header}}
 <main>
 {{#coaching}}
-<section class="intro" aria-labelledby="t">
-  <div class="wrap">
-    <h1 id="t">{{title}}</h1>
-    <p>{{intro}}</p>
+<section aria-labelledby="t">
+  <div class="wrap row">
+    <div>
+      {{#kicker}}<p class="kicker">{{kicker}}</p>{{/kicker}}
+      <h1 id="t">{{headline}}</h1>
+      <p class="lead">{{intro}}</p>
+      <div class="actions lp-actions"><a class="btn" href="#apply">{{hero_button_label}}</a><a class="link" href="#options">{{hero_link_label}}</a></div>
+    </div>
+    <div class="photo"><img src="{{image}}" alt="{{image_alt}}"></div>
   </div>
 </section>
-<section aria-labelledby="options-title">
+
+<section style="padding-top:0" id="options" aria-labelledby="options-title">
   <div class="wrap">
-    <h2 class="points-title" id="options-title">{{options_title}}</h2>
+    <h2 id="options-title">{{options_title}}</h2>
+    {{#options_intro}}<p class="ct-intro" style="margin-bottom:28px">{{options_intro}}</p>{{/options_intro}}
     <div class="plans plans-3">
-      {{#options}}<article class="plan">
+      {{#options}}<article class="plan{{#featured}} featured{{/featured}}">
+        {{#tag}}<span class="tag">{{tag}}</span>{{/tag}}
         <h3>{{name}}</h3>
+        <div class="amount">{{sessions}}<small> {{sessions_label}}</small></div>
         <p class="sub">{{text}}</p>
-        <a class="btn" href="coaching.html?plan={{name}}#apply">{{option_button_label}}</a>
+        <a class="btn{{#featured}} light{{/featured}}" href="coaching.html?plan={{name}}#apply">{{option_button_label}} {{name}}</a>
       </article>
       {{/options}}
     </div>
+    <div class="swipe-dots" aria-hidden="true">{{#options}}<span></span>{{/options}}</div>
   </div>
 </section>
-<section class="form-page" id="apply">
-  <div class="wrap" style="max-width:760px">
+
+<section style="padding-top:0" id="apply" aria-labelledby="f">
+  <div class="wrap form-grid">
+    <aside class="form-aside">
+      <h2 id="f">{{form_aside_title}}</h2>
+      <p class="lead">{{form_aside_text}}</p>
+      <h3 class="points-title">{{points_title}}</h3>
+      <ol class="points">{{#points}}<li>{{.}}</li>{{/points}}</ol>
+    </aside>
     {{> formcard}}
   </div>
 </section>
