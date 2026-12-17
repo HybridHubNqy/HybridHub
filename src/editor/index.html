@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit the website · Hybrid Hub</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/_edit/editor.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">HYBRID HUB <span>Editor</span></div>
+  <label class="pick"><span class="sr">Page</span><select id="page" disabled></select></label>
+  <button type="button" id="btn-sections" class="ghost" disabled>Sections</button>
+  <button type="button" id="btn-settings" class="ghost" disabled>Page settings</button>
+  <button type="button" id="btn-newpage" class="ghost" disabled>+ New page</button>
+  <span class="grow"></span>
+  <button type="button" id="btn-view" class="ghost" disabled title="See the page as it looks on a phone">Phone view</button>
+  <button type="button" id="btn-undo" class="ghost" disabled>Undo</button>
+  <span id="status" class="status" role="status">Loading…</span>
+  <button type="button" id="btn-publish" class="primary" disabled>Publish</button>
+</header>
+<div class="main">
+  <aside id="panel" class="panel" hidden aria-label="Page sections">
+    <div class="panel-head"><h2>Sections on this page</h2><button type="button" class="x" data-close-panel aria-label="Close">×</button></div>
+    <p class="hint">Drag to reorder, or use the arrows.</p>
+    <ol id="sec-list" class="sec-list"></ol>
+    <button type="button" id="btn-add" class="primary wide">+ Add a section</button>
+    <div id="removed" hidden>
+      <h3>Removed from this page</h3>
+      <ul id="removed-list" class="sec-list removed"></ul>
+    </div>
+  </aside>
+  <div class="stage" id="stage">
+    <iframe id="frame" title="The page you're editing"></iframe>
+    <div id="toolbar" class="toolbar" hidden></div>
+  </div>
+</div>
+<div id="tip" class="tip" hidden>
+  <b>How to edit</b>
+  <p>Click any words on the page to change them. Click a photo to swap it. Click a section to move, copy or remove it. Nothing changes on the real site until you press <b>Publish</b>.</p>
+  <button type="button" class="primary" data-close-tip>Got it</button>
+</div>
+<div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="/_edit/engine.js"></script>
+<script src="/_edit/editor.js"></script>
+</body>
+</html>

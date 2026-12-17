@@ -1,0 +1,134 @@
+{
+  "blocks": [
+    {
+      "type": "banner",
+      "label": "Big photo banner",
+      "description": "A full-width photo with a heading, a line of text and a button. Best at the top of a page.",
+      "defaults": {
+        "image": "/images/hero-team.jpg",
+        "image_alt": "Hybrid Hub members training together",
+        "kicker": "Hybrid Hub · Newquay",
+        "title": "Your heading here",
+        "text": "A line or two about this page.",
+        "button_label": "Find out more",
+        "button_link": "memberships.html"
+      }
+    },
+    {
+      "type": "heading",
+      "label": "Heading and text",
+      "description": "A big heading with a short paragraph under it.",
+      "defaults": {
+        "kicker": "",
+        "title": "A new heading",
+        "text": "Write a sentence or two here."
+      }
+    },
+    {
+      "type": "text-photo",
+      "label": "Photo and text",
+      "description": "A photo beside a heading, a few paragraphs and a link.",
+      "toggles": [{ "key": "photo_right", "label": "Photo on the right" }],
+      "defaults": {
+        "image": "/images/class-zone.jpg",
+        "image_alt": "The class zone at Hybrid Hub",
+        "title": "A heading",
+        "paragraphs": ["Write about it here. Click any text to change it."],
+        "link_label": "Find out more",
+        "link_url": "train.html",
+        "photo_right": false
+      }
+    },
+    {
+      "type": "cards",
+      "label": "Photo cards",
+      "description": "Three cards with a photo, a title and a line of text. Each card is a link.",
+      "defaults": {
+        "title": "A heading",
+        "intro": "",
+        "cards": [
+          { "image": "/images/class-zone.jpg", "image_alt": "The class zone", "title": "Classes", "text": "A line about this.", "link": "train.html" },
+          { "image": "/images/open-gym.jpg", "image_alt": "The open gym", "title": "Open gym", "text": "A line about this.", "link": "memberships.html" },
+          { "image": "/images/recovery.jpg", "image_alt": "The recovery zone", "title": "Recovery", "text": "A line about this.", "link": "recovery.html" }
+        ]
+      }
+    },
+    {
+      "type": "points",
+      "label": "Numbered points",
+      "description": "Short numbered points, such as what's included or how it works.",
+      "defaults": {
+        "title": "How it works",
+        "intro": "",
+        "points": [
+          { "title": "First", "text": "Say what happens first." },
+          { "title": "Then", "text": "Say what happens next." },
+          { "title": "Finally", "text": "Say how it ends." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "label": "Black box with buttons",
+      "description": "Stands out from the page. Good for news, offers and events.",
+      "defaults": {
+        "kicker": "New",
+        "title": "Something to shout about",
+        "text": "A short line about it.",
+        "buttons": [{ "label": "Find out more", "url": "memberships.html" }]
+      }
+    },
+    {
+      "type": "gallery",
+      "label": "Photo gallery",
+      "description": "A grid of photos.",
+      "defaults": {
+        "title": "",
+        "photos": [
+          { "image": "/images/class-zone.jpg", "image_alt": "The class zone" },
+          { "image": "/images/open-gym.jpg", "image_alt": "The open gym" },
+          { "image": "/images/recovery.jpg", "image_alt": "The recovery zone" }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "label": "Questions and answers",
+      "description": "Questions that open to show the answer.",
+      "defaults": {
+        "title": "Questions",
+        "faqs": [
+          { "question": "A question people ask?", "answer": "The answer." },
+          { "question": "Another question?", "answer": "Another answer." }
+        ]
+      }
+    },
+    {
+      "type": "form",
+      "label": "Sign-up form",
+      "description": "A form that emails the answers to info@. Good for events and enquiries.",
+      "defaults": {
+        "title": "Get in touch",
+        "text": "Fill this in and we'll get back to you.",
+        "form_heading": "Your details",
+        "form_intro": "It only takes a minute.",
+        "button_label": "Send",
+        "success_title": "Sent",
+        "success_message": "Thanks, we'll be in touch soon.",
+        "email_subject": "New message from the website",
+        "fields": [
+          { "label": "Full name", "type": "text", "required": true, "options": [], "show_when": [] },
+          { "label": "Email address", "type": "email", "required": true, "options": [], "show_when": [] },
+          { "label": "Phone", "type": "tel", "required": false, "options": [], "show_when": [] },
+          { "label": "Message", "type": "textarea", "required": false, "options": [], "show_when": [] }
+        ]
+      }
+    }
+  ],
+  "templates": [
+    { "name": "Blank page", "description": "A heading to start from. Add sections as you go.", "sections": ["heading"] },
+    { "name": "Info page", "description": "A heading, two photo-and-text rows and a black box with a button.", "sections": ["heading", "text-photo", { "type": "text-photo", "photo_right": true }, "callout"] },
+    { "name": "Event with sign-up", "description": "A photo banner, numbered points and a sign-up form.", "sections": ["banner", "points", { "type": "form", "title": "Sign up", "email_subject": "New event sign-up from the website" }] },
+    { "name": "Offer page", "description": "A photo banner, photo cards, questions and a black box with a button.", "sections": ["banner", "cards", "faq", "callout"] }
+  ]
+}

@@ -21,6 +21,10 @@ The Hybrid Hub Newquay website: four pages (Home, Train, Memberships, Visit).
 2. Install the Pages CMS GitHub app when it asks, and give it access to **HybridHub** only. Then open the repository.
 3. Invite each owner by email under **Collaborators**. They don't need a GitHub account: they sign in with the emailed link and see a section for each page plus Site settings, and a Technical settings section at the bottom (`content/settings.json`: launch switch, form key, visitor stats token, Instagram feed and WodBoard links) that they should leave alone.
 
+## On-page editor
+
+Owners can also edit on the page itself at **hybridhubnqy.co.uk/edit**: change words and photos where they are, move, copy or remove sections, add ready-styled sections, and add new pages from templates. It runs on a free Cloudflare Worker with an email-code login. Setup and details: [editor-worker/README.md](editor-worker/README.md). The page engine both use is `src/engine.js`.
+
 ## Forms (one-time setup)
 
 The Apply to join form is emailed to the owners by [Web3Forms](https://web3forms.com) (free, up to 250 a month, no account needed).

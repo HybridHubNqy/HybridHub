@@ -1,24 +1,16 @@
 #!/usr/bin/env node
 /* Builds the Hybrid Hub website into _site/.
-   Pages are HTML templates in src/, filled from the JSON files in content/ (which owners edit in Pages CMS).
-   No dependencies: needs Node 18 or later. Run: node build.js
-
-   Template tags (a small subset of Mustache):
-     {{name}}               text, made safe for HTML (line breaks become <br>)
-     {{#name}}…{{/name}}    repeat for each item of a list, or show if true
-     {{^name}}…{{/name}}    show if empty or false
-     {{.}}                  the current list item (for lists of plain text)
-     {{> header}}           include src/partials/header.html */
+   Pages are HTML templates in src/, filled from the JSON files in content/ (which owners edit on the page at
+   /edit, or in Pages CMS). The filling-in is done by src/engine.js, which the on-page editor also uses.
+   No dependencies: needs Node 18 or later. Run: node build.js */
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const engine = require('./src/engine');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, '_site');
-const PAGES = ['index', 'train', 'memberships', 'visit', 'apply', 'dropin', 'coaching', 'news', 'recovery', 'privacy'];
-// Landing pages for searches (e.g. "HYROX training Newquay"). Each is src/landing.html filled from its own content file.
-// Address on the site → content file.
-const LANDINGS = { 'hyrox-newquay': 'hyrox', 'drop-in-newquay': 'visitors' };
+const { PAGES, LANDINGS } = engine;
 // Pages from the old Wix site (from its sitemap) and where they now live. The 404 page has the same list as a fallback.
 const OLD_WIX_PAGES = {
   'applytojointhehub': 'apply.html',
@@ -33,96 +25,42 @@ const OLD_WIX_PAGES = {
   'blank': '', 'blank-1': '', 'blank-2': '', 'blank-3': '', 'copy-of-founders5': '',
 };
 const siteBaseFor = (data) => String(data.site.site_url || '').replace(/\/+$/, '');
-const FIELD_TYPES = ['text', 'email', 'tel', 'date', 'radio', 'checkboxes', 'select', 'textarea', 'note'];
+const { escapeHTML } = engine;
+const warn = (msg) => console.warn('Warning: ' + msg);
 
-function readJSON(name) {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', name + '.json'), 'utf8'));
+function readJSON(name, fallback) {
+  const file = path.join(ROOT, 'content', name + '.json');
+  if (fallback !== undefined && !fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-// Pages CMS writes uploaded images as "/images/…". Make them relative so the site works at any address
-// (a custom domain, a Cloudflare address, or a GitHub Pages project address such as /HybridHub/).
-function relativeAssets(v) {
-  if (Array.isArray(v)) return v.map(relativeAssets);
-  if (v && typeof v === 'object') {
-    const o = {};
-    for (const k of Object.keys(v)) o[k] = relativeAssets(v[k]);
-    return o;
-  }
-  if (typeof v === 'string' && /^\/images\//.test(v)) return v.slice(1);
-  return v;
-}
-
-function escapeHTML(v) {
-  return String(v == null ? '' : v)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
-    .replace(/\r?\n/g, '<br>');
-}
-
-function lookup(stack, name) {
-  if (name === '.') return stack[stack.length - 1];
-  const parts = name.split('.');
-  for (let i = stack.length - 1; i >= 0; i--) {
-    let v = stack[i];
-    if (v && typeof v === 'object' && parts[0] in v) {
-      for (const p of parts) v = v == null ? undefined : v[p];
-      return v;
+// Everything in content/ as saved: one entry per file, plus pages added in the editor (content/pages/*.json).
+function readContent() {
+  const raw = {};
+  for (const name of engine.CONTENT.concat(['settings'], Object.values(LANDINGS))) raw[name] = readJSON(name);
+  raw.layout = readJSON('layout', {});
+  raw.pages = {};
+  const dir = path.join(ROOT, 'content', 'pages');
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir).sort()) {
+      const m = /^([a-z0-9][a-z0-9-]*)\.json$/.exec(f);
+      if (!m) continue;
+      if (engine.RESERVED.includes(m[1])) { warn(`content/pages/${f}: that address is already used by the site, so it's skipped`); continue; }
+      raw.pages[m[1]] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     }
   }
-  return undefined;
+  return raw;
 }
 
-function isEmpty(v) {
-  return v == null || v === false || v === '' || (Array.isArray(v) && v.length === 0);
-}
-
-const TAG_SOURCE = /\{\{\s*([#^\/>]?)\s*([\w.]+)\s*\}\}/.source;
-
-function render(tpl, stack, file) {
-  let out = '';
-  let pos = 0;
-  const TAG = new RegExp(TAG_SOURCE, 'g');
-  let m;
-  while ((m = TAG.exec(tpl))) {
-    out += tpl.slice(pos, m.index);
-    const [whole, kind, name] = m;
-    pos = m.index + whole.length;
-    if (kind === '') {
-      const v = lookup(stack, name);
-      if (v === undefined) console.warn(`Warning: ${file}: nothing filled in for "${name}"`);
-      out += escapeHTML(v);
-    } else if (kind === '>') {
-      const partial = fs.readFileSync(path.join(ROOT, 'src', 'partials', name + '.html'), 'utf8');
-      out += render(partial, stack, name + '.html');
-    } else if (kind === '#' || kind === '^') {
-      // find the matching close tag, allowing nested sections of the same name
-      let depth = 1;
-      const inner = new RegExp(`\\{\\{\\s*([#^/])\\s*${name.replace(/\./g, '\\.')}\\s*\\}\\}`, 'g');
-      inner.lastIndex = pos;
-      let c;
-      while ((c = inner.exec(tpl))) {
-        if (c[1] === '/') { if (--depth === 0) break; } else depth++;
-      }
-      if (!c) throw new Error(`${file}: "{{${kind}${name}}}" is never closed`);
-      const body = tpl.slice(pos, c.index);
-      pos = c.index + c[0].length;
-      TAG.lastIndex = pos;
-      const v = lookup(stack, name);
-      if (kind === '^') {
-        if (isEmpty(v)) out += render(body, stack, file);
-      } else if (Array.isArray(v)) {
-        v.forEach((item, i) => {
-          const ctx = item && typeof item === 'object' ? Object.assign({ index: i + 1, odd: i % 2 === 0 }, item) : item;
-          out += render(body, stack.concat([ctx]), file);
-        });
-      } else if (!isEmpty(v)) {
-        out += render(body, typeof v === 'object' ? stack.concat([v]) : stack, file);
-      }
-    } else if (kind === '/') {
-      throw new Error(`${file}: unexpected "{{/${name}}}"`);
-    }
-  }
-  return out + tpl.slice(pos);
+// Templates for pages, shared parts and blocks, for the engine (and, as one file, for the editor).
+function readTemplates() {
+  const read = (...p) => fs.readFileSync(path.join(ROOT, 'src', ...p), 'utf8');
+  const T = { templates: {}, partials: {}, blocks: {} };
+  for (const p of PAGES.concat(['landing', 'page'])) T.templates[p] = read(p + '.html');
+  for (const f of fs.readdirSync(path.join(ROOT, 'src', 'partials'))) if (f.endsWith('.html')) T.partials[f.slice(0, -5)] = read('partials', f);
+  for (const f of fs.readdirSync(path.join(ROOT, 'src', 'blocks'))) if (f.endsWith('.html')) T.blocks[f.slice(0, -5)] = read('blocks', f);
+  T.library = JSON.parse(read('blocks', 'library.json'));
+  return T;
 }
 
 function copyDir(from, to) {
@@ -131,22 +69,6 @@ function copyDir(from, to) {
     const a = path.join(from, e.name), b = path.join(to, e.name);
     if (e.isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b);
   }
-}
-
-// Form questions are edited in Pages CMS as a label, a type and (for choices) options.
-// Give each one a field name from its label and a flag for its type, for the template.
-function prepareFields(fields, file) {
-  const used = {};
-  return (fields || []).map((f, i) => {
-    const type = FIELD_TYPES.includes(f.type) ? f.type : 'text';
-    let name = String(f.label || 'question').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'question';
-    if (used[name]) name += '_' + (i + 1);
-    used[name] = true;
-    if ((type === 'radio' || type === 'checkboxes' || type === 'select') && !(f.options || []).length) console.warn(`Warning: ${file}: "${f.label}" has no choices`);
-    // "Show only when": the question appears only once one of these choices is picked earlier in the form.
-    const showWhen = (Array.isArray(f.show_when) ? f.show_when : [f.show_when]).map((v) => String(v || '').trim()).filter(Boolean);
-    return Object.assign({ required: false, options: [] }, f, { type, name, id: 'f-' + name, ['is_' + type]: true, show_when_attr: showWhen.join('|') });
-  });
 }
 
 // Timetable in the site's own design: read the class list behind WodBoard's embed when the site is built.
@@ -242,120 +164,24 @@ async function loadInstagram(site) {
   }
 }
 
-// Business details for Google (schema.org), so search and Maps can tie the site to the Google Business Profile.
-// Built from Site settings and the Visit page; added to the home and Visit pages.
-function businessSchema(data, base) {
-  const site = data.site;
-  const details = (data.visit && data.visit.details) || [];
-  const find = (re) => (details.find((d) => re.test(d.label || '')) || {}).value || '';
-  const address = String(find(/address/i)).split(/,|\n/).map((x) => x.trim()).filter(Boolean);
-  const hours = String(find(/hours/i));
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'ExerciseGym',
-    name: site.title,
-    description: site.description,
-    url: base + '/',
-    image: base + '/' + String(data.home.hero.image || '').replace(/^\//, ''),
-    address: Object.assign({ '@type': 'PostalAddress', addressCountry: 'GB' },
-      address[0] ? { streetAddress: address[0] } : {},
-      address[1] ? { addressLocality: address[1] } : {},
-      address[2] ? { addressRegion: address[2] } : {},
-      site.postcode ? { postalCode: site.postcode } : {}),
-    sameAs: [site.instagram && `https://www.instagram.com/${site.instagram}/`, site.google_profile_url].filter(Boolean),
-  };
-  if (site.google_profile_url) schema.hasMap = site.google_profile_url;
-  if (/24\s*hours/i.test(hours)) {
-    schema.openingHoursSpecification = [{ '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' }];
-  }
-  return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
-}
-
-// Tells Google the site's name (shown above the result and with sitelinks). Home page only, as Google asks.
-function websiteSchema(data, base) {
-  const name = data.site.title;
-  const short = String(name).replace(/\s+Newquay$/i, '');
-  const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name, url: base + '/' };
-  if (short && short !== name) schema.alternateName = short;
-  return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
-}
-
+// Writes the site: every page, the old Wix addresses, the sitemap, and the editor's files (_edit/).
 async function build() {
-  const data = relativeAssets({
-    site: readJSON('site'),
-    home: readJSON('home'),
-    train: readJSON('train'),
-    memberships: readJSON('memberships'),
-    visit: readJSON('visit'),
-    apply: readJSON('apply'),
-    dropin: readJSON('dropin'),
-    coaching: readJSON('coaching'),
-    news: readJSON('news'),
-    recovery: readJSON('recovery'),
-    privacy: readJSON('privacy'),
-  });
-  // Technical settings live in their own file (Pages CMS → Technical settings), so editing a page can never
-  // wipe them. They are merged back in so the pages read them exactly as before.
-  const settings = readJSON('settings');
-  Object.assign(data.site, settings.site || {});
-  Object.assign(data.train, settings.timetable || {});
-  for (const name of Object.values(LANDINGS)) data[name] = relativeAssets(readJSON(name));
-  data.train.timetable_days = await loadTimetable(data.train);
-  data.train.use_own_timetable = !!data.train.timetable_days;
-  data.train.use_embed = !data.train.timetable_days;
-  data.home.instagram_posts = await loadInstagram(data.site);
-  data.apply.fields = prepareFields(data.apply.fields, 'apply.json');
-  data.dropin.fields = prepareFields(data.dropin.fields, 'dropin.json');
-  data.coaching.fields = prepareFields(data.coaching.fields, 'coaching.json');
-  data.news.fields = prepareFields(data.news.fields, 'news.json');
-  // Empty sections on the spare page are left out, so a blank page shows nothing half-filled.
-  data.news.sections = (data.news.sections || []).filter((x) => x && (String(x.title || '').trim() || (x.paragraphs || []).some((t) => String(t || '').trim())));
-
-  // Athletes and coaches only appear once they have a name, so an empty card never shows.
-  for (const name of Object.values(LANDINGS)) {
-    const l = data[name];
-    l.people = (l.people || []).filter((x) => x && String(x.name || '').trim())
-      .map((x) => Object.assign({}, x, { achievements: (x.achievements || []).filter((a) => String(a || '').trim()), instagram: String(x.instagram || '').replace(/^@/, '').trim() }));
-    l.faqs = (l.faqs || []).filter((f) => f && f.question && f.answer);
-  }
+  const raw = readContent();
+  const T = readTemplates();
+  // Things read from elsewhere each time the site publishes (hourly).
+  const settings = raw.settings || {};
+  const extras = {
+    timetable_days: await loadTimetable(Object.assign({}, raw.train, settings.timetable || {})),
+    instagram_posts: await loadInstagram(Object.assign({}, raw.site, settings.site || {})),
+  };
+  const data = engine.prepare(raw, extras, warn);
+  const pages = engine.pageList(data);
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  for (const page of PAGES) {
-    const file = page + '.html';
-    const tpl = fs.readFileSync(path.join(ROOT, 'src', file), 'utf8');
-    const base = String(data.site.site_url || '').replace(/\/+$/, '');
-    const ctx = Object.assign({}, data, {
-      page, ['is_' + page]: true,
-      // A page that isn't live yet (e.g. Online coaching) is built but kept out of Google until it is.
-      page_hidden: (page === 'coaching' || page === 'news') && !data[page].live,
-      page_url: base + (page === 'index' ? '/' : '/' + file),
-      // Each page can have its own Google description; otherwise the one in Site settings is used.
-      page_description: (data[page === 'index' ? 'home' : page] || {}).seo_description || data.site.description,
-      page_title: page === 'index' ? data.site.title : `${data[page].title} · ${data.site.title}`,
-      og_image: base + '/' + String(data.home.hero.image || '').replace(/^\//, ''),
-    });
-    const schema = (base && page === 'index' ? websiteSchema(data, base) : '') + (base && (page === 'index' || page === 'visit') ? businessSchema(data, base) : '');
-    fs.writeFileSync(path.join(OUT, file), render(tpl, [ctx], file).replace('<!--business-schema-->', schema));
-  }
-  for (const [slug, name] of Object.entries(LANDINGS)) {
-    const l = data[name];
-    const base = siteBaseFor(data);
-    const ctx = Object.assign({}, data, {
-      landing: l, page: slug,
-      page_url: base + '/' + slug + '.html',
-      page_description: l.seo_description || data.site.description,
-      page_title: `${l.seo_title || l.title} · ${data.site.title}`,
-      og_image: base + '/' + String(l.image || data.home.hero.image || '').replace(/^\//, ''),
-    });
-    // Questions also go to Google as an FAQ, so they can show under the page in search results.
-    const faq = l.faqs.length ? '<script type="application/ld+json">' + JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: l.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
-    }).replace(/</g, '\\u003c') + '</script>' : '';
-    const tpl = fs.readFileSync(path.join(ROOT, 'src', 'landing.html'), 'utf8');
-    fs.writeFileSync(path.join(OUT, slug + '.html'), render(tpl, [ctx], slug + '.html').replace('<!--business-schema-->', (base ? businessSchema(data, base) : '') + faq));
+  for (const p of pages) {
+    const { file, html } = engine.renderPage(T, data, p.id, { raw, warn });
+    fs.writeFileSync(path.join(OUT, file), html);
   }
   // ig.html: the clean link for the Instagram bio (hybridhubnqy.co.uk/ig). It is the home page under its own
   // address, so visits show as /ig in Cloudflare and form emails say Instagram. Its canonical link points to the home page.
@@ -372,19 +198,33 @@ async function build() {
     fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<title>Moved · ${escapeHTML(data.site.title)}</title>\n<link rel="canonical" href="${escapeHTML(target)}">\n<meta http-equiv="refresh" content="0; url=${escapeHTML(up + to)}">\n</head>\n<body>\n<p>This page has moved: <a href="${escapeHTML(up + to)}">continue</a>.</p>\n<script>location.replace(${JSON.stringify(up + to)} + location.hash)</script>\n</body>\n</html>\n`);
   }
   copyDir(path.join(ROOT, 'images'), path.join(OUT, 'images'));
+  writeEditor(T, extras, data);
   // Until launch, ask search engines not to list the site (each page also carries a noindex tag).
-  const siteBase = String(data.site.site_url || '').replace(/\/+$/, '');
+  const siteBase = siteBaseFor(data);
   const listed = data.site.launched && siteBase;
-  fs.writeFileSync(path.join(OUT, 'robots.txt'), data.site.launched ? 'User-agent: *\nAllow: /\n' + (listed ? `Sitemap: ${siteBase}/sitemap.xml\n` : '') : 'User-agent: *\nDisallow: /\n');
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), data.site.launched ? 'User-agent: *\nAllow: /\nDisallow: /_edit/\nDisallow: /edit/\n' + (listed ? `Sitemap: ${siteBase}/sitemap.xml\n` : '') : 'User-agent: *\nDisallow: /\n');
   if (listed) {
-    const urls = PAGES.filter((p) => !['coaching', 'news'].includes(p) || data[p].live).concat(Object.keys(LANDINGS)).map((p) => `  <url><loc>${siteBase}${p === 'index' ? '/' : '/' + p + '.html'}</loc></url>`).join('\n');
+    const urls = pages.filter((p) => engine.isLive(data, p.id) && !(p.slug && data.pages[p.slug].hidden))
+      .map((p) => `  <url><loc>${siteBase}${p.id === 'index' ? '/' : '/' + p.file}</loc></url>`).join('\n');
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-  console.log(`Built ${PAGES.length + Object.keys(LANDINGS).length} pages into _site/ (${data.site.launched ? 'launched' : 'preview, not indexed'})`);
+  console.log(`Built ${pages.length} pages into _site/ (${data.site.launched ? 'launched' : 'preview, not indexed'})`);
+}
+
+// The on-page editor. Its page (_edit/index.html) only works through the editor's own address (the Cloudflare
+// Worker in editor-worker/), which asks the owners to log in and saves their changes. /edit sends people there.
+function writeEditor(T, extras, data) {
+  const dir = path.join(OUT, '_edit');
+  copyDir(path.join(ROOT, 'src', 'editor'), dir);
+  fs.copyFileSync(path.join(ROOT, 'src', 'engine.js'), path.join(dir, 'engine.js'));
+  fs.writeFileSync(path.join(dir, 'engine.json'), JSON.stringify({ T, extras, commit: process.env.GITHUB_SHA || '' }));
+  const url = String(data.site.editor_url || '').trim();
+  fs.mkdirSync(path.join(OUT, 'edit'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'edit', 'index.html'), `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Edit the website · ${escapeHTML(data.site.title)}</title>\n${url ? `<meta http-equiv="refresh" content="0; url=${escapeHTML(url)}">\n` : ''}<style>body{font:17px/1.5 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 24px}</style>\n</head>\n<body>\n${url ? `<p>Opening the editor… <a href="${escapeHTML(url)}">Continue</a></p>` : '<h1>The editor isn\'t set up yet</h1><p>See <b>editor-worker/README.md</b> in the website\'s GitHub repository.</p>'}\n</body>\n</html>\n`);
 }
 
 if (require.main === module) {
   build().catch((e) => { console.error('Build failed: ' + e.message); process.exit(1); });
 }
-module.exports = { render, escapeHTML };
+module.exports = { build, readContent, readTemplates };

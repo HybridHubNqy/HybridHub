@@ -1,0 +1,8 @@
+<section class="block-row">
+  <div class="wrap">
+    <div class="row{{#photo_right}} flip{{/photo_right}}">
+      <div class="photo"><img loading="lazy" src="{{image}}" alt="{{image_alt}}"></div>
+      <div>{{#is_first}}<h1>{{title}}</h1>{{/is_first}}{{^is_first}}<h2>{{title}}</h2>{{/is_first}}{{#paragraphs}}<p>{{.}}</p>{{/paragraphs}}{{#link_url}}<a class="link" href="{{link_url}}">{{link_label}}</a>{{/link_url}}</div>
+    </div>
+  </div>
+</section>

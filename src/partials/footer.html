@@ -9,10 +9,10 @@
       <p class="foot-line"><a href="privacy.html">Privacy notice</a></p>
     </div>
     <nav aria-label="Footer">
-      <a href="train.html">Train</a><a href="memberships.html">Memberships</a><a href="recovery.html">Recovery</a><a href="visit.html">Visit</a><a href="apply.html">Apply to join</a>{{#coaching.live}}<a href="coaching.html">Online coaching</a>{{/coaching.live}}
+      <a href="train.html">Train</a><a href="memberships.html">Memberships</a><a href="recovery.html">Recovery</a><a href="visit.html">Visit</a><a href="apply.html">Apply to join</a>{{#coaching.live}}<a href="coaching.html">Online coaching</a>{{/coaching.live}}{{#menu_pages}}<a href="{{file}}">{{title}}</a>{{/menu_pages}}
     </nav>
   </div>
 </footer>
-<script src="site.js"></script>
-{{#site.analytics_token}}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{site.analytics_token}}"}'></script>
-{{/site.analytics_token}}
+{{^editing}}<script src="site.js"></script>{{/editing}}
+{{^editing}}{{#site.analytics_token}}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{site.analytics_token}}"}'></script>
+{{/site.analytics_token}}{{/editing}}

@@ -1,0 +1,10 @@
+<section class="block-cards">
+  <div class="wrap">
+    {{#title}}<h2>{{title}}</h2>{{/title}}
+    {{#intro}}<p class="ct-intro">{{intro}}</p>{{/intro}}
+    <div class="three">
+      {{#cards}}<a href="{{link}}"><div class="photo"><img loading="lazy" src="{{image}}" alt="{{image_alt}}"></div><h3>{{title}}</h3><p>{{text}}</p></a>
+      {{/cards}}
+    </div>
+  </div>
+</section>
