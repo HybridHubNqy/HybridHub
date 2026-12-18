@@ -38,7 +38,9 @@ workers.dev → **Enable Cloudflare Access** → **Manage Cloudflare Access**:
 - Copy the **Application Audience (AUD) Tag**, and the team domain (Zero Trust → Settings → Custom pages,
   like `https://something.cloudflareaccess.com`).
 
-Put both in `wrangler.toml` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`) and run `npx wrangler deploy` again.
+Add both in the Worker → Settings → **Variables and Secrets** (as text: `ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`).
+No computer? Step 2 also works from a phone: Workers & Pages → Create → **Import a repository** → HybridHub,
+root directory `editor-worker`, deploy command `npx wrangler deploy`; then add `GITHUB_TOKEN` as a **Secret** there.
 The Worker refuses every request until both are set, and it checks Access's signed login itself, so it stays
 locked even if Access were switched off by mistake.
 
