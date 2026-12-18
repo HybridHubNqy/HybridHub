@@ -3,14 +3,15 @@ name = "hybridhub-editor"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# Keep the values set in the Cloudflare dashboard (Access settings, GITHUB_TOKEN) when this deploys.
+keep_vars = true
 
 [vars]
 GITHUB_REPO = "HybridHubNqy/HybridHub"
 GITHUB_BRANCH = "main"
 SITE_ORIGIN = "https://hybridhubnqy.co.uk"
-# From Cloudflare Zero Trust, once Access is turned on for this Worker (README step 3):
-ACCESS_TEAM_DOMAIN = ""   # e.g. https://hybridhub.cloudflareaccess.com
-ACCESS_AUD = ""           # the "Application Audience (AUD) Tag"
-# Optional: only these emails may publish, on top of the Access policy (comma separated).
-EDITORS = ""
+# Set in the Cloudflare dashboard (Worker → Settings → Variables and Secrets), not here:
+#   ACCESS_TEAM_DOMAIN  e.g. https://hybridhub.cloudflareaccess.com
+#   ACCESS_AUD          the Access "Application Audience (AUD) Tag"
+#   EDITORS             optional: only these emails may publish (comma separated)
 # Secret, never in this file: npx wrangler secret put GITHUB_TOKEN
