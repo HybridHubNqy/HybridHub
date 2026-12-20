@@ -23,7 +23,7 @@
   // Pages that are built but can be kept off the site until they're ready.
   const HIDEABLE = ['coaching', 'news'];
   // Addresses a new page can't take, because the site already uses them.
-  const RESERVED = PAGES.concat(Object.keys(LANDINGS), ['ig', 'start', '404', 'edit', '_edit', 'images', 'sitemap', 'robots', 'site', 'engine',
+  const RESERVED = PAGES.concat(Object.keys(LANDINGS), ['ig', 'join', 'coach', 'start', '404', 'edit', '_edit', 'images', 'sitemap', 'robots', 'site', 'engine',
     'applytojointhehub', 'registerforstart', 'hyperice', 'book-online', 'pricing-plans', 'service-page', 'xmasparty', 'blank', 'blank-1', 'blank-2', 'blank-3', 'copy-of-founders5']);
 
   // Markers used only while building the editor's version of a page.
