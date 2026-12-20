@@ -1,14 +1,14 @@
 {
   "title": "Visiting Newquay? Train with us.",
   "seo_title": "Gym in Newquay for visitors and drop-ins",
-  "seo_description": "On holiday in Newquay? Hybrid Hub at Prow Park is open 24 hours, with coached classes and Hyperice recovery. Book a drop-in session.",
+  "seo_description": "On holiday in Newquay? Hybrid Hub at Prow Park is open 24 hours, with coached classes and Hyperice recovery. Book a drop-in session online.",
   "kicker": "Drop-in gym · Newquay, Cornwall",
   "intro": "On holiday, surfing Fistral or here for work? Keep your training going at Hybrid Hub, a premium gym at Prow Park.",
   "location_line": "Less than 2 miles from Newquay Zoo and the town centre.",
   "image": "/images/open-gym.jpg",
   "image_alt": "The open gym at Hybrid Hub",
   "button_label": "Book a drop-in session",
-  "button_link": "#book",
+  "button_link": "dropin.html",
   "link_label": "See the class timetable",
   "link_url": "train.html#timetable",
   "blocks_title": "What's here",
@@ -28,7 +28,7 @@
     }
   ],
   "sections": [],
-  "show_dropin_form": true,
+  "show_dropin_form": false,
   "form_title": "Book a drop‑in session",
   "show_visit": true,
   "visit_title": "Finding us",
@@ -36,7 +36,7 @@
   "faqs": [
     {
       "question": "Do I need to be a member to train?",
-      "answer": "No. Book a drop-in session, leave your details and we'll call you to book you in."
+      "answer": "No. Book a drop-in session online and pick the class you want."
     },
     {
       "question": "When is the gym open?",
