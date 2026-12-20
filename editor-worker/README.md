@@ -68,18 +68,13 @@ name `CF_API_TOKEN`, paste the token → **Deploy**. The account and Web Analyti
 
 ## 6. Counting form sends
 
-When a form is sent, the website also sends this Worker a short note (which form, the membership picked, "How did
-you hear about us?" and how they reached the site; never a name, email, phone or message). They're kept in the
-free D1 database `hybridhub-stats` (bound as `STATS_DB` in `wrangler.toml`) and shown at the bottom of /stats.
-
-Website visitors aren't logged in, so that one address needs to be let through the login:
-Zero Trust → Access → **Applications** → **Add an application** → **Self-hosted**:
-- Name: `Website form counts`
-- Domain: `hybridhub-editor.<account>.workers.dev`, path `api/form-sent`
-- Policy: action **Bypass**, include **Everyone** → Save.
-
-Only that path is opened. The Worker accepts notes only from the website's own pages, keeps each value short,
-and stores nothing personal. Everything else (the editor, /stats, publishing) still needs the owners' login.
+When a form is sent, the website also sends a short note (which form, the membership picked, "How did you hear
+about us?" and how they reached the site; never a name, email, phone or message) to a second small Worker,
+**hybridhub-forms** (the `forms-worker/` folder). It has no login, because website visitors send it, and it does
+nothing else: it only accepts notes from the website's own pages and stores them in the free D1 database
+`hybridhub-stats`. This Worker reads the same database (`STATS_DB` in `wrangler.toml`) for the bottom of /stats.
+Its address is in Pages CMS → Technical settings → **Form counter address**. To redeploy it: `npx wrangler deploy`
+in `forms-worker/`.
 
 ## Good to know
 

@@ -6,14 +6,13 @@
    - POST /api/publish  saves changed content files and new photos to GitHub as one commit. The site then
      republishes itself (about a minute), exactly as it does after a Pages CMS save.
    - GET  /stats        the website stats dashboard; GET /api/stats gives it the numbers (stats.js).
-   - POST /api/form-sent  a note from the website each time a form is sent, without personal details (forms.js).
-     This one address is open without login, so visitors' browsers can reach it.
+   - Form sends shown on /stats are recorded by the separate forms-worker (no login needed there).
    - Anything else is passed through from the live site, so the editor and the site's styles come from there.
 
    The GitHub token is a Worker secret, never in the site's code. See README.md in this folder to set it up. */
 
 import { getStats } from './stats.js';
-import { logFormSend, formStats } from './forms.js';
+import { formStats } from './forms.js';
 
 const CONTENT_FILE = /^content\/(?:[a-z][a-z0-9_-]*|pages\/[a-z0-9][a-z0-9-]*)\.json$/;
 const PHOTO_FILE = /^images\/uploads\/[a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp)$/;
@@ -34,8 +33,6 @@ export default {
 
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
-  // Sent by website visitors when they send a form, so it is the one address that needs no login (forms.js).
-  if (url.pathname === '/api/form-sent') return logFormSend(request, env);
   for (const k of ['GITHUB_TOKEN', 'GITHUB_REPO', 'SITE_ORIGIN', 'ACCESS_TEAM_DOMAIN', 'ACCESS_AUD']) {
     if (!env[k]) return json({ error: `The editor isn't set up yet (${k} is missing). See editor-worker/README.md.` }, 503);
   }

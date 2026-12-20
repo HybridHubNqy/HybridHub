@@ -128,7 +128,7 @@ function fakeCloudflare(init) {
   return new Response(JSON.stringify({ data: { viewer: { accounts: [acc] } }, errors: null }), { headers: { 'Content-Type': 'application/json' } });
 }
 
-// Pretend D1 database for form sends (only the two statements forms.js uses), with two example sends.
+// Pretend D1 database for form sends (only the query forms.js uses), with two example sends.
 const formRows = [
   { at: new Date(Date.now() - 864e5).toISOString(), form: 'Apply to join', choice: 'Unlimited', heard: 'Instagram', source: 'instagram / bio link', device: 'mobile', country: 'GB' },
   { at: new Date(Date.now() - 3 * 864e5).toISOString(), form: 'Drop-in', choice: null, heard: 'Google', source: 'from google.com', device: 'desktop', country: 'GB' },
@@ -155,7 +155,7 @@ globalThis.fetch = async (url, init) => {
 const env = {
   GITHUB_TOKEN: 'dev-token', GITHUB_REPO: 'HybridHubNqy/HybridHub', GITHUB_API: 'http://fake-github.local',
   SITE_ORIGIN: 'http://fake-site.local', ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: 'dev-aud',
-  STATS_DB: fakeDB, DEV_ORIGIN: 'http://localhost:' + PORT,
+  STATS_DB: fakeDB,
   CF_API_TOKEN: 'dev-cf-token', CF_API: 'http://fake-cf.local', CF_ACCOUNT_ID: 'dev-account', CF_SITE_TAG: 'dev-site',
 };
 
