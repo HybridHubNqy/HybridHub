@@ -569,6 +569,7 @@ content:
           - { name: analytics_token, label: "Visitor stats token (from Cloudflare Web Analytics; leave empty to turn off)", type: string, description: "In Cloudflare, Web Analytics → your site → Manage site, copy the token from the snippet (the letters and numbers after \"token\":)." }
           - { name: instagram_feed_url, label: "Instagram feed link (from behold.so; leave empty to hide the photos)", type: string, description: "Starts with https://feeds.behold.so/. Shows the latest 6 posts on the home page." }
           - { name: editor_url, label: "On-page editor address (from Cloudflare)", type: string, description: "The workers.dev address of the editor. hybridhubnqy.co.uk/edit sends owners there. Leave empty until the editor is set up." }
+          - { name: forms_url, label: "Form counter address (from Cloudflare)", type: string, description: "The workers.dev address of the form counter. Each form sent also sends it a count for the stats page (no personal details). Leave empty to stop counting." }
           - { name: preview_banner, label: Preview banner text (only before launch), type: string }
           - { name: compare_label, label: Banner link text (only before launch), type: string }
           - { name: compare_url, label: "Banner link, e.g. the old site (leave empty to hide)", type: string }

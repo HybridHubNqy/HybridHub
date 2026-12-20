@@ -1,0 +1,13 @@
+# Cloudflare Worker that counts website form sends (no personal details). See worker.js.
+name = "hybridhub-forms"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://hybridhubnqy.co.uk"
+
+[[d1_databases]]
+binding = "STATS_DB"
+database_name = "hybridhub-stats"
+database_id = "c8ceb902-1a46-42f3-8517-b6e7ca51adb5"
