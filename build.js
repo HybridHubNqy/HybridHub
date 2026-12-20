@@ -14,7 +14,7 @@ const { PAGES, LANDINGS } = engine;
 // Pages from the old Wix site (from its sitemap) and where they now live. The 404 page has the same list as a fallback.
 // Instagram bio links that pass through the site on their way to WodBoard, so the clicks are counted.
 const WODBOARD_LINKS = {
-  buy: 'https://www.wodboard.com/locations/855/signup/68791784bc',
+  signup: 'https://www.wodboard.com/locations/855/signup/68791784bc',
   classes: 'https://www.wodboard.com/locations/855/drop_ins/68791784bc',
 };
 
@@ -196,8 +196,8 @@ async function build() {
   for (const [to, from] of [['join.html', 'memberships.html'], ['coach.html', 'coaching.html']]) {
     if (fs.existsSync(path.join(OUT, from))) fs.copyFileSync(path.join(OUT, from), path.join(OUT, to));
   }
-  // buy.html and classes.html: links for the Instagram bio that go on to WodBoard. Each page loads first, so the
-  // visit is counted in Cloudflare (/buy, /classes), then sends the visitor on after a moment.
+  // signup.html and classes.html: links for the Instagram bio that go on to WodBoard. Each page loads first, so the
+  // visit is counted in Cloudflare (/signup, /classes), then sends the visitor on after a moment.
   const token = data.site.analytics_token;
   for (const [name, to] of Object.entries(WODBOARD_LINKS)) {
     fs.writeFileSync(path.join(OUT, name + '.html'), `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Opening WodBoard · ${escapeHTML(data.site.title)}</title>\n<style>body{font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}a{color:inherit}</style>\n</head>\n<body>\n<p>Taking you to WodBoard…<br><a href="${escapeHTML(to)}">Tap here if nothing happens</a></p>\n${token ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${escapeHTML(JSON.stringify({ token }))}'></script>\n` : ''}<script>addEventListener('load',function(){setTimeout(function(){location.replace(${JSON.stringify(to)})},700)})</script>\n</body>\n</html>\n`);
