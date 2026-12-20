@@ -41,6 +41,17 @@ var hhSource=(function(){
   update();form.addEventListener('change',update);
   form.addEventListener('input',function(ev){var f=ev.target.closest('.field');if(f)f.classList.remove('invalid')});
   form.addEventListener('change',function(ev){var f=ev.target.closest('.field');if(f)f.classList.remove('invalid')});
+  // For the owners' stats: which form, the membership picked, how they heard about us and how they reached the
+  // site. Never their name, email, phone or message.
+  function logSent(data){
+    var url=form.getAttribute('data-log');if(!url||!navigator.sendBeacon)return;
+    var heard='',choice='';
+    Object.keys(data).forEach(function(k){
+      if(/hear about/i.test(k))heard=data[k];
+      else if(!choice&&/membership|package|option/i.test(k)&&k!=='access_key'&&k!=='subject')choice=data[k];
+    });
+    try{navigator.sendBeacon(url,new Blob([JSON.stringify({form:location.pathname,choice:choice==='-'?'':choice,heard:heard==='-'?'':heard,source:hhSource})],{type:'text/plain'}))}catch(e){}
+  }
   function nameOf(field){var l=field.querySelector('legend,span');return l?l.childNodes[0].textContent.trim():'this'}
   form.addEventListener('submit',function(ev){
     ev.preventDefault();msg.textContent='';
@@ -70,7 +81,7 @@ var hhSource=(function(){
     btn.disabled=true;btn.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json()})
-      .then(function(j){if(!j.success)throw new Error();form.hidden=true;done.hidden=false;var h=form.parentNode.querySelector('.form-head');if(h)h.hidden=true;done.scrollIntoView({block:'center',behavior:'smooth'})})
+      .then(function(j){if(!j.success)throw new Error();logSent(data);form.hidden=true;done.hidden=false;var h=form.parentNode.querySelector('.form-head');if(h)h.hidden=true;done.scrollIntoView({block:'center',behavior:'smooth'})})
       .catch(function(){msg.textContent='Sorry, that didn’t send. Please check your connection and try again.'})
       .then(function(){btn.disabled=false;btn.textContent=label});
   });

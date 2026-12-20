@@ -10,8 +10,17 @@ keep_vars = true
 GITHUB_REPO = "HybridHubNqy/HybridHub"
 GITHUB_BRANCH = "main"
 SITE_ORIGIN = "https://hybridhubnqy.co.uk"
+# Website stats (/stats): the gym's Cloudflare account and its Web Analytics site. Not secret.
+CF_ACCOUNT_ID = "e3866643091e83c758273fac2c77041b"
+CF_SITE_TAG = "0f96b6932eec4365b5ce5956806fb3f5"
 # Set in the Cloudflare dashboard (Worker → Settings → Variables and Secrets), not here:
 #   ACCESS_TEAM_DOMAIN  e.g. https://hybridhub.cloudflareaccess.com
 #   ACCESS_AUD          the Access "Application Audience (AUD) Tag"
 #   EDITORS             optional: only these emails may publish (comma separated)
-# Secret, never in this file: npx wrangler secret put GITHUB_TOKEN
+# Secrets, never in this file: npx wrangler secret put GITHUB_TOKEN  (and CF_API_TOKEN for the stats)
+
+# Form sends for the stats (forms.js): which form, how they heard about us, how they reached the site. No personal details.
+[[d1_databases]]
+binding = "STATS_DB"
+database_name = "hybridhub-stats"
+database_id = "c8ceb902-1a46-42f3-8517-b6e7ca51adb5"

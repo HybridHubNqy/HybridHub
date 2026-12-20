@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Website stats · Hybrid Hub</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/_stats/stats.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">HYBRID HUB <span>Website stats</span></div>
+    <a class="ghost" href="/">Edit the website</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Dates and filters">
+    <div class="ranges" role="group" aria-label="Date range">
+      <button type="button" data-range="7">7 days</button>
+      <button type="button" data-range="30">30 days</button>
+      <button type="button" data-range="90">90 days</button>
+      <label class="custom">From <input type="date" id="from"></label>
+      <label class="custom">to <input type="date" id="to"></label>
+    </div>
+    <div class="filters" id="filters" aria-live="polite"></div>
+  </section>
+
+  <p class="hint">Tap any bar, day, source, page, device or country to look at just those visits. Tap it again, or the × above, to go back.</p>
+
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section class="kpis" id="kpis" aria-label="Totals">
+    <div class="kpi"><div class="n" data-k="visits">—</div><div class="l">Visits</div><div class="d" data-d="visits"></div></div>
+    <div class="kpi"><div class="n" data-k="views">—</div><div class="l">Page views</div><div class="d" data-d="views"></div></div>
+    <div class="kpi"><div class="n" data-k="ppv">—</div><div class="l">Pages per visit</div><div class="d" data-d="ppv"></div></div>
+    <div class="kpi"><div class="n hot" data-k="phone">—</div><div class="l">Visits on a phone</div><div class="d" data-d="phone"></div></div>
+  </section>
+
+  <p class="summary" id="summary"></p>
+
+  <section class="card wide" id="daily-card">
+    <div class="card-head">
+      <h2>Each day</h2>
+      <div class="toggle" role="group" aria-label="Show">
+        <button type="button" data-metric="visits" aria-pressed="true">Visits</button>
+        <button type="button" data-metric="views" aria-pressed="false">Page views</button>
+      </div>
+    </div>
+    <div class="chart" id="daily"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" id="sources-card">
+      <h2>Where visitors came from</h2>
+      <p class="sub">Visits, by the website or app that sent them</p>
+      <div class="rows" id="sources" data-filter="source" data-metric="visits"></div>
+      <p class="note">"Direct or app" is typed in, bookmarks, WhatsApp, QR codes and apps like Instagram that hide where people came from.</p>
+    </section>
+
+    <section class="card" id="pages-card">
+      <h2>Pages</h2>
+      <p class="sub">Page views</p>
+      <div class="rows" id="pages" data-filter="page" data-metric="views"></div>
+    </section>
+
+    <section class="card" id="bio-card">
+      <h2>Instagram bio links</h2>
+      <p class="sub">Taps on each link in the Instagram bio: /join class memberships, /signup gym &amp; HYROX, /classes class booking, /coach online coaching</p>
+      <div class="rows" id="bio" data-filter="page" data-metric="views"></div>
+      <p class="note">These count from 20 December 2026, when the bio links changed.</p>
+    </section>
+
+    <section class="card" id="devices-card">
+      <h2>Phone or computer</h2>
+      <p class="sub">Visits</p>
+      <div class="rows" id="devices" data-filter="device" data-metric="visits"></div>
+    </section>
+
+    <section class="card" id="countries-card">
+      <h2>Countries</h2>
+      <p class="sub">Page views</p>
+      <div class="rows" id="countries" data-filter="country" data-metric="views"></div>
+    </section>
+
+    <section class="card" id="browsers-card">
+      <h2>Browsers</h2>
+      <p class="sub">Page views</p>
+      <div class="rows" id="browsers" data-metric="views"></div>
+    </section>
+
+    <section class="card" id="hours-card">
+      <h2>Time of day</h2>
+      <p class="sub">Page views by hour, UK time</p>
+      <div class="chart" id="hours"></div>
+    </section>
+
+    <section class="card" id="weekdays-card">
+      <h2>Day of the week</h2>
+      <p class="sub">Page views</p>
+      <div class="chart" id="weekdays"></div>
+    </section>
+  </div>
+
+  <section class="forms" id="forms" aria-labelledby="forms-h">
+    <div class="card-head"><h2 id="forms-h">Form sends</h2><div class="big"><span data-draw="forms-total">—</span> sent</div></div>
+    <p class="sub">Every Apply, drop-in and coaching form sent in these dates, with what people told us. Counted exactly (not sampled), since December 2026. The filters above don't apply here, only the dates.</p>
+    <div id="forms-off" class="empty" hidden>Form counting isn't switched on yet.</div>
+    <div class="grid">
+      <section class="card"><h2>Which form</h2><div class="rows" id="f-form"></div></section>
+      <section class="card"><h2>How they heard about us</h2><p class="sub">Their answer on the form</p><div class="rows" id="f-heard"></div></section>
+      <section class="card"><h2>How they reached the website</h2><p class="sub">Worked out by the website</p><div class="rows" id="f-source"></div></section>
+      <section class="card"><h2>Membership or option picked</h2><div class="rows" id="f-choice"></div></section>
+    </div>
+    <section class="card wide" style="margin-top:16px">
+      <h2>Latest form sends</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>When</th><th>Form</th><th>Picked</th><th>Heard about us</th><th>Reached the site</th></tr></thead><tbody id="f-recent"></tbody></table></div>
+    </section>
+  </section>
+
+  <footer class="foot">
+    <p>From Cloudflare Web Analytics, bots left out. Cloudflare records about 1 in 10 page views on a site this size and multiplies up, so numbers come in tens and a single day can jump around. Read weeks and months, not single days. A visit starts when someone arrives from outside the site. Filtering by where visitors came from shows the page they landed on.</p>
+    <p id="updated"></p>
+  </footer>
+</main>
+<script src="/_stats/stats.js"></script>
+</body>
+</html>

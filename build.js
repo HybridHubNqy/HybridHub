@@ -233,11 +233,16 @@ async function build() {
 function writeEditor(T, extras, data) {
   const dir = path.join(OUT, '_edit');
   copyDir(path.join(ROOT, 'src', 'editor'), dir);
+  // The stats dashboard's page. Like the editor, it only shows numbers through the editor's address, after login.
+  copyDir(path.join(ROOT, 'src', 'stats'), path.join(OUT, '_stats'));
   fs.copyFileSync(path.join(ROOT, 'src', 'engine.js'), path.join(dir, 'engine.js'));
   fs.writeFileSync(path.join(dir, 'engine.json'), JSON.stringify({ T, extras, commit: process.env.GITHUB_SHA || '' }));
   const url = String(data.site.editor_url || '').trim();
   fs.mkdirSync(path.join(OUT, 'edit'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'edit', 'index.html'), `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Edit the website · ${escapeHTML(data.site.title)}</title>\n${url ? `<meta http-equiv="refresh" content="0; url=${escapeHTML(url)}">\n` : ''}<style>body{font:17px/1.5 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 24px}</style>\n</head>\n<body>\n${url ? `<p>Opening the editor… <a href="${escapeHTML(url)}">Continue</a></p>` : '<h1>The editor isn\'t set up yet</h1><p>See <b>editor-worker/README.md</b> in the website\'s GitHub repository.</p>'}\n</body>\n</html>\n`);
+  const statsUrl = url ? url.replace(/\/+$/, '') + '/stats' : '';
+  fs.mkdirSync(path.join(OUT, 'stats'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'stats', 'index.html'), `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Website stats · ${escapeHTML(data.site.title)}</title>\n${statsUrl ? `<meta http-equiv="refresh" content="0; url=${escapeHTML(statsUrl)}">\n` : ''}<style>body{font:17px/1.5 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 24px}</style>\n</head>\n<body>\n${statsUrl ? `<p>Opening the stats… <a href="${escapeHTML(statsUrl)}">Continue</a></p>` : '<h1>The stats aren\'t set up yet</h1><p>See <b>editor-worker/README.md</b> in the website\'s GitHub repository.</p>'}\n</body>\n</html>\n`);
 }
 
 if (require.main === module) {
