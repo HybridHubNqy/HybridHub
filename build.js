@@ -16,6 +16,9 @@ const { PAGES, LANDINGS } = engine;
 const WODBOARD_LINKS = {
   signup: 'https://www.wodboard.com/locations/855/signup/68791784bc',
   classes: 'https://www.wodboard.com/locations/855/drop_ins/68791784bc',
+  // The site's own "Book a drop-in session" buttons. Replaces the old call-back form page, so drop-ins book
+  // straight on WodBoard; kept apart from /classes so site clicks and Instagram bio clicks count separately.
+  dropin: 'https://www.wodboard.com/locations/855/drop_ins/68791784bc',
 };
 
 const OLD_WIX_PAGES = {
@@ -220,7 +223,7 @@ async function build() {
   const listed = data.site.launched && siteBase;
   fs.writeFileSync(path.join(OUT, 'robots.txt'), data.site.launched ? 'User-agent: *\nAllow: /\nDisallow: /_edit/\nDisallow: /edit/\n' + (listed ? `Sitemap: ${siteBase}/sitemap.xml\n` : '') : 'User-agent: *\nDisallow: /\n');
   if (listed) {
-    const urls = pages.filter((p) => engine.isLive(data, p.id) && !(p.slug && data.pages[p.slug].hidden))
+    const urls = pages.filter((p) => !WODBOARD_LINKS[p.id] && engine.isLive(data, p.id) && !(p.slug && data.pages[p.slug].hidden))
       .map((p) => `  <url><loc>${siteBase}${p.id === 'index' ? '/' : '/' + p.file}</loc></url>`).join('\n');
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   }
