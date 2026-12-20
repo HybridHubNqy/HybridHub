@@ -186,6 +186,10 @@ async function build() {
   // ig.html: the clean link for the Instagram bio (hybridhubnqy.co.uk/ig). It is the home page under its own
   // address, so visits show as /ig in Cloudflare and form emails say Instagram. Its canonical link points to the home page.
   fs.copyFileSync(path.join(OUT, 'index.html'), path.join(OUT, 'ig.html'));
+  // join.html and coach.html: the same idea for the Memberships and Online coaching links in the Instagram bio.
+  for (const [to, from] of [['join.html', 'memberships.html'], ['coach.html', 'coaching.html']]) {
+    if (fs.existsSync(path.join(OUT, from))) fs.copyFileSync(path.join(OUT, from), path.join(OUT, to));
+  }
   // start.html: START is now part of the Apply page; this small page sends old links there.
   for (const f of ['site.css', 'site.js', 'favicon.svg', 'apple-touch-icon.png', '404.html', 'start.html']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, f));
   // Old addresses from the Wix site get a small page that sends visitors (and Google) to the new page.
