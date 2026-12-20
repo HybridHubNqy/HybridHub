@@ -5,9 +5,15 @@
    - GET  /api/content  reads the content files (content/*.json) from GitHub.
    - POST /api/publish  saves changed content files and new photos to GitHub as one commit. The site then
      republishes itself (about a minute), exactly as it does after a Pages CMS save.
+   - GET  /stats        the website stats dashboard; GET /api/stats gives it the numbers (stats.js).
+   - POST /api/form-sent  a note from the website each time a form is sent, without personal details (forms.js).
+     This one address is open without login, so visitors' browsers can reach it.
    - Anything else is passed through from the live site, so the editor and the site's styles come from there.
 
    The GitHub token is a Worker secret, never in the site's code. See README.md in this folder to set it up. */
+
+import { getStats } from './stats.js';
+import { logFormSend, formStats } from './forms.js';
 
 const CONTENT_FILE = /^content\/(?:[a-z][a-z0-9_-]*|pages\/[a-z0-9][a-z0-9-]*)\.json$/;
 const PHOTO_FILE = /^images\/uploads\/[a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp)$/;
@@ -16,9 +22,9 @@ const LOCKED = new Set(['content/settings.json']);
 const MAX_JSON = 512 * 1024, MAX_PHOTO = 8 * 1024 * 1024, MAX_CHANGES = 60;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await handle(request, env);
+      return await handle(request, env, ctx);
     } catch (e) {
       console.error(e && e.stack || e);
       return json({ error: 'Something went wrong in the editor service. Try again in a minute.' }, 500);
@@ -26,8 +32,10 @@ export default {
   },
 };
 
-async function handle(request, env) {
+async function handle(request, env, ctx) {
   const url = new URL(request.url);
+  // Sent by website visitors when they send a form, so it is the one address that needs no login (forms.js).
+  if (url.pathname === '/api/form-sent') return logFormSend(request, env);
   for (const k of ['GITHUB_TOKEN', 'GITHUB_REPO', 'SITE_ORIGIN', 'ACCESS_TEAM_DOMAIN', 'ACCESS_AUD']) {
     if (!env[k]) return json({ error: `The editor isn't set up yet (${k} is missing). See editor-worker/README.md.` }, 503);
   }
@@ -43,7 +51,13 @@ async function handle(request, env) {
     }
     return publish(request, env, user);
   }
+  if (url.pathname === '/api/stats' && request.method === 'GET') {
+    const out = await getStats(request, env, ctx);
+    if (out.status === 200) out.body = Object.assign({}, out.body, { forms: await formStats(env, out.body.filters.from, out.body.filters.to) });
+    return json(out.body, out.status);
+  }
   if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);
+  if (url.pathname === '/stats' || url.pathname === '/stats/') return passThrough(new URL('/_stats/index.html', url), env);
   if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Not allowed' }, 405);
   return passThrough(url, env);
 }

@@ -50,6 +50,37 @@ Pages CMS → **Technical settings** → **On-page editor address** → `https:/
 → Save. After the site republishes, **hybridhubnqy.co.uk/edit** opens the editor. Owners can save that to
 their phone's home screen.
 
+## 5. Website stats (/stats)
+
+The same Worker shows the owners a stats dashboard at **hybridhubnqy.co.uk/stats** (it opens the Worker's
+`/stats` page, behind the same login). It reads Cloudflare Web Analytics, so it needs a read-only token:
+
+Cloudflare dashboard (the gym's account) → profile icon → **My Profile** → **API Tokens** → **Create Token** →
+**Create Custom Token**:
+- Name: `Website stats`
+- Permissions: **Account** · **Account Analytics** · **Read** (nothing else)
+- Account Resources: Include · the gym's account
+- **Continue to summary** → **Create Token**, and copy it.
+
+Then Workers & Pages → **hybridhub-editor** → Settings → **Variables and Secrets** → **Add** → type **Secret**,
+name `CF_API_TOKEN`, paste the token → **Deploy**. The account and Web Analytics site are already set in
+`wrangler.toml` (`CF_ACCOUNT_ID`, `CF_SITE_TAG`).
+
+## 6. Counting form sends
+
+When a form is sent, the website also sends this Worker a short note (which form, the membership picked, "How did
+you hear about us?" and how they reached the site; never a name, email, phone or message). They're kept in the
+free D1 database `hybridhub-stats` (bound as `STATS_DB` in `wrangler.toml`) and shown at the bottom of /stats.
+
+Website visitors aren't logged in, so that one address needs to be let through the login:
+Zero Trust → Access → **Applications** → **Add an application** → **Self-hosted**:
+- Name: `Website form counts`
+- Domain: `hybridhub-editor.<account>.workers.dev`, path `api/form-sent`
+- Policy: action **Bypass**, include **Everyone** → Save.
+
+Only that path is opened. The Worker accepts notes only from the website's own pages, keeps each value short,
+and stores nothing personal. Everything else (the editor, /stats, publishing) still needs the owners' login.
+
 ## Good to know
 
 - Pages CMS still works alongside it. If someone changes a page in Pages CMS while another person has the

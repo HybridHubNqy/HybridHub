@@ -1,5 +1,5 @@
 // Try the editor on your own computer, without Cloudflare or GitHub:
-//   node build.js && node editor-worker/dev.mjs     then open http://localhost:8788
+//   node build.js && node editor-worker/dev.mjs     then open http://localhost:8788 (and /stats)
 // It runs the real editor service (worker.js) with a pretend login and a pretend GitHub that holds this
 // folder's content files in memory. Publishing works, but nothing is saved anywhere (it's printed instead),
 // unless you add --write, which writes published files into this folder.
@@ -102,18 +102,61 @@ function fakeSite(url) {
   return new Response(fs.readFileSync(f), { headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' } });
 }
 
+// Pretend Cloudflare Web Analytics for the stats page: the same made-up numbers whatever is asked, shaped like
+// the real answer, so the dashboard can be tried without a token.
+function fakeCloudflare(init) {
+  const q = JSON.parse(init.body).query;
+  if (!/^Bearer dev-cf-token$/.test(init.headers.Authorization)) return new Response(JSON.stringify({ errors: [{ message: 'not authorized' }] }), { status: 403 });
+  const from = (/datetime_geq:"(\d{4}-\d{2}-\d{2})/.exec(q) || [])[1];
+  const until = (/datetime_lt:"(\d{4}-\d{2}-\d{2})/.exec(q) || [])[1];
+  const row = (count, visits, dimensions) => ({ count, sum: { visits }, dimensions });
+  const daily = [], hours = [];
+  for (let d = from, i = 0; d < until; d = new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10), i++) {
+    const v = 10 * ((i * 7) % 5 + 1);
+    daily.push(row(v * 2, v, { date: d }));
+    for (const h of [8, 12, 13, 17, 21]) hours.push(row(10 * ((i + h) % 3 + 1), 10, { datetimeHour: d + 'T' + String(h).padStart(2, '0') + ':00:00Z' }));
+  }
+  const views = daily.reduce((a, r) => a + r.count, 0), visits = daily.reduce((a, r) => a + r.sum.visits, 0);
+  const acc = {
+    total: [row(views, visits)], prev: [row(Math.round(views * 0.8 / 10) * 10, Math.round(visits * 0.75 / 10) * 10)], daily, hours,
+    sources: [row(400, 0, { refererHost: 'hybridhubnqy.co.uk' }), row(230, 230, { refererHost: '' }), row(120, 120, { refererHost: 'www.google.com' }), row(20, 20, { refererHost: 'www.facebook.com' }), row(10, 10, { refererHost: 'l.instagram.com' })],
+    pages: [row(320, 320, { requestPath: '/' }), row(190, 40, { requestPath: '/memberships.html' }), row(100, 10, { requestPath: '/train.html' }), row(40, 20, { requestPath: '/join.html' }), row(30, 30, { requestPath: '/signup' }), row(20, 0, { requestPath: '/coaching.html' })],
+    devices: [row(530, 230, { deviceType: 'mobile' }), row(250, 150, { deviceType: 'desktop' })],
+    countries: [row(660, 280, { countryName: 'GB' }), row(30, 30, { countryName: 'US' }), row(20, 10, { countryName: 'IE' })],
+    browsers: [row(290, 160, { userAgentBrowser: 'MobileSafari' }), row(160, 120, { userAgentBrowser: 'Chrome' })],
+  };
+  return new Response(JSON.stringify({ data: { viewer: { accounts: [acc] } }, errors: null }), { headers: { 'Content-Type': 'application/json' } });
+}
+
+// Pretend D1 database for form sends (only the two statements forms.js uses), with two example sends.
+const formRows = [
+  { at: new Date(Date.now() - 864e5).toISOString(), form: 'Apply to join', choice: 'Unlimited', heard: 'Instagram', source: 'instagram / bio link', device: 'mobile', country: 'GB' },
+  { at: new Date(Date.now() - 3 * 864e5).toISOString(), form: 'Drop-in', choice: null, heard: 'Google', source: 'from google.com', device: 'desktop', country: 'GB' },
+];
+const fakeDB = {
+  prepare(sql) {
+    return { bind(...args) { return {
+      async run() { if (/^INSERT/.test(sql)) { const [at, form, choice, heard, source, device, country] = args; formRows.push({ at, form, choice, heard, source, device, country }); console.log('Form sent:', form, '|', heard, '|', source); } return { success: true }; },
+      async all() { return { results: formRows.filter((r) => r.at >= args[0] && r.at < args[1]).sort((a, b) => (a.at < b.at ? 1 : -1)) }; },
+    }; } };
+  },
+};
+
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
   const s = String(url);
   if (s.startsWith(TEAM + '/cdn-cgi/access/certs')) return new Response(JSON.stringify({ keys: [jwk] }));
   if (s.startsWith('http://fake-github.local/')) return fakeGitHub(s, init);
   if (s.startsWith('http://fake-site.local/')) return fakeSite(s);
+  if (s.startsWith('http://fake-cf.local/')) return fakeCloudflare(init);
   return realFetch(url, init);
 };
 
 const env = {
   GITHUB_TOKEN: 'dev-token', GITHUB_REPO: 'HybridHubNqy/HybridHub', GITHUB_API: 'http://fake-github.local',
   SITE_ORIGIN: 'http://fake-site.local', ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: 'dev-aud',
+  STATS_DB: fakeDB, DEV_ORIGIN: 'http://localhost:' + PORT,
+  CF_API_TOKEN: 'dev-cf-token', CF_API: 'http://fake-cf.local', CF_ACCOUNT_ID: 'dev-account', CF_SITE_TAG: 'dev-site',
 };
 
 export function start(port = PORT) {
