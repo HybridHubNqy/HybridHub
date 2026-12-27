@@ -5,6 +5,9 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 # Keep the values set in the Cloudflare dashboard (Access settings, GITHUB_TOKEN) when this deploys.
 keep_vars = true
+# Keep error logs, so a failed publish can be looked up afterwards.
+[observability]
+enabled = true
 
 [vars]
 GITHUB_REPO = "HybridHubNqy/HybridHub"
