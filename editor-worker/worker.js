@@ -26,10 +26,24 @@ export default {
       return await handle(request, env, ctx);
     } catch (e) {
       console.error(e && e.stack || e);
-      return json({ error: 'Something went wrong in the editor service. Try again in a minute.' }, 500);
+      return json({ error: friendlyError(e) }, 500);
     }
   },
 };
+
+// Say what actually failed, so the owners (and whoever helps them) can fix it. Never includes the token.
+function friendlyError(e) {
+  const m = String(e && e.message || '');
+  const gh = /^GitHub (\w+) (\S+): (\d+) ?(.*)$/s.exec(m);
+  if (!gh) return 'Something went wrong in the editor service. Try again in a minute. (' + m.slice(0, 160) + ')';
+  const status = Number(gh[3]);
+  let reason = '';
+  try { reason = JSON.parse(gh[4]).message || ''; } catch (x) { reason = gh[4]; }
+  const detail = ` (GitHub ${status}${reason ? ': ' + String(reason).slice(0, 120) : ''})`;
+  if (status === 401) return "The editor's GitHub key has expired or is wrong, so nothing was saved. It needs a new key in Cloudflare." + detail;
+  if (status === 403 || status === 404) return "The editor's GitHub key isn't allowed to save to the website, so nothing was saved. The key needs Contents: Read and write on the HybridHub repository." + detail;
+  return 'GitHub refused the save, so nothing was published. Try again in a minute.' + detail;
+}
 
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
