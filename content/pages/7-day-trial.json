@@ -1,0 +1,55 @@
+{
+  "title": "7 Day Trial",
+  "seo_description": "",
+  "show_in_menu": false,
+  "hidden": false,
+  "sections": [
+    {
+      "type": "heading",
+      "kicker": "",
+      "title": "TRY HYBRID HUB FOR 7 DAYS",
+      "text": "YOUR TRAINING. YOUR COMMUNITY. YOUR NEXT CHAPTER.\n\nWith PHASE 02 and our expansion underway, we’re developing our space, introducing new equipment and creating even more opportunities for people to train with us.\n\nAs part of this next chapter, we’re opening up additional membership availability.\n\nThere’s never been a better time to experience what we’re building."
+    },
+    {
+      "type": "form",
+      "title": "apply for a 7 day trial for £15 here",
+      "text": "7 DAYS AT HYBRID HUB — £15\n\n* 7-day trial pass\n* Just £15\n* Limited to 5 places\n* Available throughout January 2027",
+      "form_heading": "Your details",
+      "form_intro": "It only takes a minute.",
+      "button_label": "Send",
+      "success_title": "Sent",
+      "success_message": "Thanks, we'll be in touch soon.",
+      "email_subject": "New message from the website",
+      "fields": [
+        {
+          "label": "Full name",
+          "type": "text",
+          "required": true,
+          "options": [],
+          "show_when": []
+        },
+        {
+          "label": "Email address",
+          "type": "email",
+          "required": true,
+          "options": [],
+          "show_when": []
+        },
+        {
+          "label": "Preference for date in January?",
+          "type": "tel",
+          "required": false,
+          "options": [],
+          "show_when": []
+        },
+        {
+          "label": "Previous Training Experience?",
+          "type": "textarea",
+          "required": false,
+          "options": [],
+          "show_when": []
+        }
+      ]
+    }
+  ]
+}
