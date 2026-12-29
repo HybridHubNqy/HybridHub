@@ -69,7 +69,10 @@ var hhSource=(function(){
     if(form.elements.botcheck.checked)return;
     var key=form.getAttribute('data-key');
     if(!key){msg.textContent='Sorry, this form can’t send from the website yet. Please try again soon.';return}
-    var data={access_key:key,subject:form.getAttribute('data-subject'),from_name:'Hybrid Hub website'};
+    // Name the page in the subject and at the top of the email, so the owners can always tell which form it was.
+    var page=document.title.split(' · ')[0].trim(),subject=form.getAttribute('data-subject')||'New message from the website';
+    if(page&&subject.toLowerCase().indexOf(page.toLowerCase())<0)subject+=' ('+page+' page)';
+    var data={access_key:key,subject:subject,from_name:'Hybrid Hub website','Form':(page||'Website')+' page, '+location.host+location.pathname};
     form.querySelectorAll('.field').forEach(function(field){
       if(!shown(field))return;
       var title=nameOf(field),value;
