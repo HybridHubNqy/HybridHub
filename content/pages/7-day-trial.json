@@ -19,7 +19,7 @@
       "button_label": "Send",
       "success_title": "Sent",
       "success_message": "Thanks, we'll be in touch soon.",
-      "email_subject": "New message from the website",
+      "email_subject": "New 7 day trial request from the website",
       "fields": [
         {
           "label": "Full name",
@@ -37,7 +37,7 @@
         },
         {
           "label": "Preference for date in January?",
-          "type": "tel",
+          "type": "text",
           "required": false,
           "options": [],
           "show_when": []
