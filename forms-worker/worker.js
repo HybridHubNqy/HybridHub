@@ -14,7 +14,10 @@ const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f
 
 function formName(path) {
   const p = clean(path, 80).replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1');
-  return FORMS[p] || null;
+  if (FORMS[p]) return FORMS[p];
+  // Pages the owners make in the on-page editor (such as /7-day-trial) are named from their address.
+  if (/^\/[a-z0-9][a-z0-9-]{0,39}$/.test(p)) { const n = p.slice(1).replace(/-/g, ' '); return n.charAt(0).toUpperCase() + n.slice(1); }
+  return null;
 }
 
 function allowedOrigin(origin, env) {
