@@ -19,6 +19,9 @@ const WODBOARD_LINKS = {
   // The site's own "Book a drop-in session" buttons. Replaces the old call-back form page, so drop-ins book
   // straight on WodBoard; kept apart from /classes so site clicks and Instagram bio clicks count separately.
   dropin: 'https://www.wodboard.com/locations/855/drop_ins/68791784bc',
+  // The WodBoard sign-up button on the Memberships page (gym only, HYROX and class packs). Kept apart from /signup
+  // so Memberships-page taps and Instagram bio taps count separately.
+  'join-online': 'https://www.wodboard.com/locations/855/signup/68791784bc',
 };
 
 const OLD_WIX_PAGES = {
@@ -117,8 +120,9 @@ async function loadTimetable(train) {
       const s = londonParts(start), f = londonParts(finish);
       // Link each class straight to that session in WodBoard (members sign in, then book). If the class
       // has no id, or no class link is set, fall back to the general booking link.
-      const bookUrl = train.timetable_class_url && e.id != null
-        ? train.timetable_class_url.replace('{id}', encodeURIComponent(e.id))
+      // Class links pass through book.html (built below), which counts the tap as /book and then opens the class.
+      const bookUrl = train.timetable_class_url && e.id != null && /^\d+$/.test(String(e.id))
+        ? 'book.html?id=' + e.id
         : train.timetable_book_url;
       day.classes.push({ sort: start.getTime(), start: `${s.hour}:${s.minute}`, end: `${f.hour}:${f.minute}`, title: String(e.title || 'Class').trim(), book_url: bookUrl });
     }
@@ -202,8 +206,15 @@ async function build() {
   // signup.html and classes.html: links for the Instagram bio that go on to WodBoard. Each page loads first, so the
   // visit is counted in Cloudflare (/signup, /classes), then sends the visitor on after a moment.
   const token = data.site.analytics_token;
-  for (const [name, to] of Object.entries(WODBOARD_LINKS)) {
-    fs.writeFileSync(path.join(OUT, name + '.html'), `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Opening WodBoard · ${escapeHTML(data.site.title)}</title>\n<style>body{font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}a{color:inherit}</style>\n</head>\n<body>\n<p>Taking you to WodBoard…<br><a href="${escapeHTML(to)}">Tap here if nothing happens</a></p>\n${token ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${escapeHTML(JSON.stringify({ token }))}'></script>\n` : ''}<script>addEventListener('load',function(){setTimeout(function(){location.replace(${JSON.stringify(to)})},700)})</script>\n</body>\n</html>\n`);
+  // pick: script that sets the variable `to` (the WodBoard address) before the page sends the visitor on.
+  const wodboardPage = (to, pick) => `<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Opening WodBoard · ${escapeHTML(data.site.title)}</title>\n<style>body{font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}a{color:inherit}</style>\n</head>\n<body>\n<p>Taking you to WodBoard…<br><a id="go" href="${escapeHTML(to)}">Tap here if nothing happens</a></p>\n${token ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${escapeHTML(JSON.stringify({ token }))}'></script>\n` : ''}<script>var to=${JSON.stringify(to)};${pick || ''}document.getElementById('go').href=to;addEventListener('load',function(){setTimeout(function(){location.replace(to)},700)})</script>\n</body>\n</html>\n`;
+  for (const [name, to] of Object.entries(WODBOARD_LINKS)) fs.writeFileSync(path.join(OUT, name + '.html'), wodboardPage(to));
+  // book.html?id=123: the timetable's class links. Counted as /book, then opens that class on WodBoard
+  // (members sign in there and book). Without a valid id it opens the general booking page.
+  if (data.train.timetable_class_url) {
+    const [before, after] = data.train.timetable_class_url.split('{id}');
+    fs.writeFileSync(path.join(OUT, 'book.html'), wodboardPage(data.train.timetable_book_url || before,
+      `var id=new URLSearchParams(location.search).get('id');if(id&&/^\\d{1,12}$/.test(id))to=${JSON.stringify(before)}+id+${JSON.stringify(after || '')};`));
   }
   // start.html: START is now part of the Apply page; this small page sends old links there.
   for (const f of ['site.css', 'site.js', 'favicon.svg', 'apple-touch-icon.png', '404.html', 'start.html']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, f));
