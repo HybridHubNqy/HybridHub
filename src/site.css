@@ -333,17 +333,13 @@ section.hero[class*="block-"],.hero.block-banner{padding:0}
 .gallery img{width:100%;height:100%;object-fit:cover}
 @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}}
 
-/* Footer columns (Jan 2027): links stack in columns so added/removed pages never leave gaps */
-footer .foot-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.foot-head{margin:0 0 4px;font:600 11px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8a877f}
-.foot-col a{color:inherit;line-height:1.35}
+/* Footer (Jan 2027): brand left, a short list of extra links right; the header menu covers the main pages */
+footer .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot-links a{color:inherit}
 @media (max-width:600px){
   footer{padding:36px 0 28px;font-size:13px}
   footer .logo{margin-bottom:8px}
-  footer .foot-grid{grid-template-columns:1fr 1fr;gap:22px 16px}
-  .foot-brand{grid-column:1/-1}
-  .foot-col{gap:0}
-  .foot-col a{padding:4px 0}
-  .foot-head{margin-bottom:4px;font-size:10px}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;width:100%}
+  .foot-links a{padding:5px 0}
 }
